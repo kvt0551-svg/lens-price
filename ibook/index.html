@@ -1899,10 +1899,6 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 
 .lx-wrap{container-type:inline-size}
 .lx-wrap .card.lx-card{container-type:normal}
-
-/* x149 A4 가격표 인쇄 버튼 */
-.ct-a4{flex:none;align-self:center;margin-left:auto;margin-right:12px;padding:9px 16px;border:1px solid var(--brand);border-radius:10px;background:var(--surface);color:var(--brand);font-weight:700;font-size:14px}
-.ct-a4:hover{background:var(--brand-soft)}
 </style>
 <div id="app"></div>
 <script type="application/json" id="page-data">{
@@ -3753,9 +3749,9 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
      "title": "야간 운전용 렌즈",
      "columns": [
       "굴절률",
-      "가디안렌즈",
       "OC 드라이브",
       "X 드라이브",
+      "가디안렌즈",
       "마이옵씨",
       "언루트 스탠다드",
       "단초점 드라이브세이프\nDD 코팅"
@@ -3763,27 +3759,27 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
      "rows": [
       [
        "1.56",
+       "-",
+       "-",
        "90000",
-       "-",
-       "-",
        "-",
        "-",
        "231000"
       ],
       [
        "1.6",
+       "90000",
+       "90000",
        "144000",
-       "90000",
-       "90000",
        "161000",
        "245000",
        "301000"
       ],
       [
        "1.67",
-       "196000",
        "-",
        "120000",
+       "196000",
        "231000",
        "315000",
        "385000"
@@ -3799,20 +3795,20 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       ],
       [
        "특징",
-       "img:image32",
        "가디안 Y2와 동일한 여벌 렌즈",
        "빛 번짐을 느끼는 분\n일상생활에서도 사용",
+       "img:image32",
        "SEECOAT NEXT 코팅, 왜곡 감소\n일상생활에서도 사용",
        "안과 수술 후 눈 보호\n일상생활에서도 사용",
        "나이별 대비감도 향상\n눈부심 3배 감소"
       ],
       [
        "도수 범위",
-       "1.60: S-5.00 C-4.00\n1.67: S-3.00~-10.00 C-4.00",
        "1.60: S-6.00 C-2.00",
        "1.60: S-6.00 C-2.00\n1.67: S0.00~-10.00 C-4.00",
+       "1.60: S-5.00 C-4.00\n1.67: S-3.00~-10.00 C-4.00",
        "1.60: S-6.00 C-2.00\n1.67: S-3.00~-8.00 C-2.00\n1.74: S-10.00~-12.00 C-2.00",
-       "1.60: S-6.00 C-2.00\n1.67: S-3.00~-8.00 C-2.00\n1.74: S-10.00~-12.00 C-2.00",
+       "1.60: S-6.00 C-2.00\n1.67: S-3.00~-8.00 C-2.00",
        "맞춤 주문 제작"
       ],
       [
@@ -3826,27 +3822,27 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       ],
       [
        "사진",
-       "img:lx-dr1",
        "img:lx-dr2",
        "img:lx-dr3",
+       "img:lx-dr1",
        "img:lx-dr4",
        "img:lx-dr5",
        "img:lx-dr6"
       ],
       [
        "카드 특징",
-       "눈부심 감소\n대비 향상\n편안한 야간 운전",
        "야간 눈부심 완화\n시야 선명도 향상\n운전 피로도 감소",
        "야간 대비 강화\n눈부심 저감\n안정적인 시야",
+       "눈부심 감소\n대비 향상\n편안한 야간 운전",
        "야간 시야 선명\n눈부심 억제\n장시간 운전에도 편안",
        "빛 번짐 최소화\n야간 대비 향상\n편안한 운전 시야",
        "야간 눈부심 억제\n선명한 대비감\n안전한 운전 지원"
       ],
       [
        "렌즈 그림",
-       "img:lx-lens-g",
        "img:lx-lens-s",
        "img:lx-lens-b",
+       "img:lx-lens-g",
        "img:lx-lens-b",
        "img:lx-lens-v",
        "img:lx-lens-p"
@@ -6573,14 +6569,17 @@ function lxDrive(s){
   var prods=s.columns.slice(1),pal=lxPal(prods.length),ir=lxIdxRow(s),rF=lxRow(s,'카드 특징'),rR=lxRow(s,'도수 범위'),rO=lxRow(s,'옵션');
   return lxGrid('lx-dr',prods.map(function(col,j){
     var n=lxName(col),pic=lxPic(s,j),rg=idxLines(lxCell(rR,j)),op=lxCell(rO,j);
-    var kv=[['도수 범위',rg],['옵션',op]].filter(function(x){return x[1]}).map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1]).replace(/\n/g,'<br>')+'</dd></div>'}).join('');
+    var kv=[['옵션',op]].filter(function(x){return x[1]}).map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1]).replace(/\n/g,'<br>')+'</dd></div>'}).join('');
     return '<article class="card lx-card lx-'+pal[j]+'"><div class="lx-band"><span>'+esc(n.name)+'</span></div>'+
       '<div class="lx-photo">'+(pic?'<img src="'+pic+'" alt="'+esc(n.name)+'" loading="lazy">':'<span class="nopic">사진 준비 중</span>')+'</div>'+
       '<div class="lx-feat">'+lxLens(s,j,'sm')+''+lxChecks(lxLines(lxCell(rF,j)))+'</div>'+
       '<div class="lx-price big">'+lxPrice(s,col,j,ir)+'</div>'+
-      (kv?'<dl class="lx-kv lx-kv2">'+kv+'</dl>':'')+'</article>';
+      (kv?'<dl class="lx-kv lx-kv2">'+kv+'</dl>':'')+
+      (rg?'<div class="lx-act">'+rgChip(lxDrRg(rg))+'</div>':'')+'</article>';
   }));
 }
+/* 12-10: 야간 운전용 도수 범위도 다른 탭처럼 버튼(그림 표). 표의 "S-6.00"(~ 없이 한 값) = 0.00부터 그 값까지로 읽음 */
+function lxDrRg(t){return String(t).split('\n').map(function(l){return /~/.test(l)?l:l.replace(/S\s*([+-]?\d+(?:\.\d+)?)/,function(_,v){return +v<0?'S 0.00~'+v:'S 0.00~'+v})}).join('\n')}
 /* 착색·편광: 착색 한 줄, 편광 + 기타 한 줄. 카드 = 띠 + 왼쪽 렌즈 사진 + 오른쪽 가격 · 색상 · 농도 · 옵션/특징 */
 function lxTintInfo(s,j){
   var cols=[],ctext=[],pct=[],feat=[],opt=[];
