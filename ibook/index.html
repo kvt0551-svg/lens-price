@@ -1899,6 +1899,10 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 
 .lx-wrap{container-type:inline-size}
 .lx-wrap .card.lx-card{container-type:normal}
+
+/* x149 A4 가격표 인쇄 버튼 */
+.ct-a4{flex:none;align-self:center;margin-left:auto;margin-right:12px;padding:9px 16px;border:1px solid var(--brand);border-radius:10px;background:var(--surface);color:var(--brand);font-weight:700;font-size:14px}
+.ct-a4:hover{background:var(--brand-soft)}
 </style>
 <div id="app"></div>
 <script type="application/json" id="page-data">{
@@ -7321,7 +7325,7 @@ function contactView(c){
   }).join('');
   var extras=c.sections.filter(function(s){return s.type!=='table'}).map(function(s){return secView(s,!!s.title)}).join('');
   return '<div class="ct">'+
-    '<div class="head"><div class="head-txt"><span class="kicker">'+esc(S.shop)+'</span><h1>'+esc(c.name)+' 가격표</h1>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')+'</div>'+
+    '<div class="head"><div class="head-txt"><span class="kicker">'+esc(S.shop)+'</span><h1>'+esc(c.name)+' 가격표</h1>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')+'</div><button type="button" class="ct-a4" data-act="a4print">A4 가격표 인쇄</button>'+
       (maxOff?'<div class="ct-max"><span>정상가 대비</span><b>최대 '+maxOff+'% 할인</b></div>':'')+'</div>'+
     (evs.length?'<div class="ct-evs">'+evs.map(function(e){var on=CT.ev===e.title;return '<button type="button" class="ct-ev" data-act="ctEv" data-id="'+esc(e.title)+'" aria-pressed="'+on+'">'+(e.tag?'<span class="tag">'+esc(e.tag)+'</span>':'')+'<b>'+esc(e.title)+'</b>'+(e.text?'<span class="txt">'+esc(e.text)+'</span>':'')+'<span class="go">'+(on?'✓ 보는 중 · 다시 누르면 전체 보기':'행사 제품 보기 →')+'</span></button>'}).join('')+'</div>':'')+
     '<section class="ct-filter" aria-label="렌즈 찾기"><div class="ct-row ct-srch"><input type="search" class="ct-q" data-ctq placeholder="제품 이름으로 찾기 (예: 오아시스, ㅇㅇㅅ)" aria-label="제품 이름으로 찾기" value="'+esc(CT.q)+'"></div><div class="ct-row" role="group" aria-label="용도">'+rowUse+'</div><div class="ct-row" role="group" aria-label="착용주기">'+rowCyc+'</div><div class="ct-row" role="group" aria-label="브랜드">'+rowBr+'</div></section>'+
@@ -8979,6 +8983,139 @@ app.addEventListener('click',function(ev){
   var el=ev.target.closest('[data-act]'); if(!el||el.disabled) return;
   var f=acts[el.dataset.act]; if(f) f(el,ev);
 });
+/* ---------- A4 콘택트 가격표 인쇄 (x149, 12-10 사장님 요청: 매번 요청하지 않고 매장 PC에서 직접 인쇄) ----------
+   a4/make-a4.js와 같은 모양을 지금 가격(S)으로 그려서 숨은 창에 넣고 인쇄 창을 띄움.
+   claude.ai 안의 아이북은 인쇄가 막혀 있어 매장 PC 주소(깃허브)에서만 됨. make-a4.js를 고치면 여기도 같이 고칠 것. */
+function a4Html(d){
+  var ct=(d.categories||[]).filter(function(c){return c.id==='contact'})[0];if(!ct)return '';
+  var esc2=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var amt=function(v){v=String(v||'').trim();return /^\d[\d,]*원?$/.test(v)?Number(v.replace(/[,원]/g,'')):null};
+  var won=function(n){return n.toLocaleString('ko-KR')};
+  var brandOf=function(t){return /아큐브/.test(t)?'아큐브':/바슈롬/.test(t)?'바슈롬':/쿠퍼/.test(t)?'쿠퍼비젼':/알콘/.test(t)?'알콘':/인터로조/.test(t)?'인터로조':'국산 · 기타'};
+  var col=function(cols,re){return cols.findIndex(function(c){return re.test(String(c).split('\n')[0].trim())})};
+  var products=[];
+  ct.sections.forEach(function(t){
+    if(t.type!=='table')return;
+    var c=t.columns,iN=col(c,/^제품/),iQ=col(c,/^수량/),iL=col(c,/^정상가/),iS=col(c,/최저가|판매가|매장가/),iM=col(c,/^제조사/);
+    var cur=null,maker='';
+    t.rows.forEach(function(r){
+      var at=function(i){return i<0?'':String(r[i]==null?'':r[i]).trim()};
+      if(at(iM))maker=at(iM);
+      if(at(iN)){
+        var lines=at(iN).split('\n'),name=lines[0].trim(),promo=lines.slice(1).map(function(x){return x.trim()}).filter(Boolean);
+        name=name.replace(/\s*\((\d+\s*\+\s*\d+)\)\s*/g,function(_,x){promo.unshift(x.replace(/\s/g,'')+' 행사');return ' '}).trim();
+        var brand=iM>=0?(/디케이/.test(maker)?'카밀라':maker.split(/\s+/)[0]):brandOf(t.title);
+        cur={group:brandOf(t.title),brand:brand,name:name,promo:promo.join(' · '),opts:[]};products.push(cur);
+      }
+      if(cur&&(at(iS)||at(iL)))cur.opts.push({qty:at(iQ),list:at(iL),sale:at(iS)});
+    });
+  });
+  var sig=function(p){return p.brand+'|'+p.promo+'|'+p.opts.map(function(o){return o.qty+'/'+o.list+'/'+o.sale}).join(';')};
+  var rows=[];
+  products.forEach(function(p){
+    var first=p.name.split(/\s+/)[0].replace(/[A-Za-z]+$/,'');
+    var hit=rows.filter(function(r){return r.sig===sig(p)&&r.first===first})[0];
+    var kind=(p.name.match(/(원먼스|원데이)/)||[])[1];
+    var kin=!hit&&kind&&p.group==='국산 · 기타'&&rows.filter(function(r){return r.kind===kind&&r.sig===sig(p)})[0];
+    if(hit)hit.names.push(p.name);
+    else if(kin)kin.models.push(p.name);
+    else rows.push(Object.assign({},p,{sig:sig(p),first:first,names:[p.name],kind:kind,models:[p.name]}));
+  });
+  function joinNames(names){
+    if(names.length===1)return names[0];
+    var w=names.map(function(n){return n.split(/\s+/)}),k=0;
+    while(w.every(function(x){return x.length>k+1&&x[k]===w[0][k]}))k++;
+    return w[0].slice(0,k).join(' ')+' '+w.map(function(x){return x.slice(k).join(' ')}).join(' · ');
+  }
+  function shortNames(names){
+    var full=joinNames(names),parts=full.split(' · ');
+    if(parts.length<=4)return full;
+    var w=names.map(function(n){return n.split(/\s+/)}),k=0;
+    while(names.length>1&&w.every(function(x){return x.length>k+1&&x[k]===w[0][k]}))k++;
+    var stem=k?w[0].slice(0,k).join(' '):'';
+    if(/^(디크|비브)$/.test(stem))return stem;
+    return k?stem+' ('+parts.length+'가지 색상)':parts[0]+' 외 '+(parts.length-1)+'종';
+  }
+  var qtyTxt=function(q){return /^\d+$/.test(q)?q+'P':q};
+  function priceCells(o){
+    var l=amt(o.list),s2=amt(o.sale);
+    var was=l&&s2!==null&&s2<l?'<s>'+won(l)+'</s>':(l&&s2===null&&!o.sale?'':(l&&s2===l?'':(l?'<s>'+won(l)+'</s>':'')));
+    var now=s2!==null?won(s2):(o.sale?esc2(o.sale):(l?won(l):'-'));
+    return '<td class="q">'+esc2(qtyTxt(o.qty))+'</td><td class="l">'+was+'</td><td class="s">'+now+'</td>';
+  }
+  var order=['아큐브','쿠퍼비젼','알콘','바슈롬','인터로조','국산 · 기타'],cols=[[],[]];
+  order.forEach(function(g){
+    var rs=rows.filter(function(r){return r.group===g});if(!rs.length)return;
+    var price=function(r){return amt(r.opts[0]&&r.opts[0].sale)||0};
+    var mp=rs.filter(function(r){return r.brand==='마이피픈'}).sort(function(x,y){return price(x)-price(y)});
+    rs.forEach(function(r,i){if(r.brand==='마이피픈')rs[i]=mp.shift()});
+    var body='<section><h2>'+esc2(g)+'</h2><table>';
+    rs.forEach(function(r){
+      var label=esc2(shortNames(r.names).replace('비그 15:06 원먼스 ','비그 '));
+      if(r.models.length>1){
+        var ms=[];r.models.forEach(function(n){var m=n.split(r.kind)[0].trim();if(ms.indexOf(m)<0)ms.push(m)});
+        label=esc2(r.kind)+'<span class="md">'+esc2(ms.join(' · '))+'</span>';
+      }
+      var name=(g==='국산 · 기타'?'<span class="mk">'+esc2(r.brand)+'</span> ':'')+label+(r.promo?'<em>'+esc2(r.promo)+'</em>':'');
+      body+='<tbody>';
+      r.opts.forEach(function(o,i){body+='<tr>'+(i?'':'<td class="n" rowspan="'+r.opts.length+'">'+name+'</td>')+priceCells(o)+'</tr>'});
+      body+='</tbody>';
+    });
+    body+='</table></section>';
+    cols[order.indexOf(g)<3?0:1].push(body);
+  });
+  var evs=(d.events||[]).filter(function(e){return e.target==='contact'}).map(function(e){return '<li><b>'+esc2(e.title)+'</b> '+esc2(e.text||'')+'</li>'}).join('');
+  var css='@page{size:A4;margin:6mm 6mm 14mm 6mm}*{box-sizing:border-box}'+
+    'body{margin:0;font-family:"Malgun Gothic","Noto Sans KR",sans-serif;font-size:8.3pt;color:#121a26;line-height:1.22}'+
+    'header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.4pt solid #14305a;padding-bottom:2pt;margin-bottom:3pt}'+
+    'header h1{margin:0;font-size:16pt;color:#14305a;letter-spacing:-.02em}header .mo{font-size:13pt;font-weight:800;color:#e2402c;white-space:nowrap}'+
+    'ul.ev{margin:0 0 4pt;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2pt 4pt;font-size:7.4pt;color:#7a3a10}'+
+    'ul.ev li{background:#fff2e8;border-radius:2pt;padding:1.5pt 4pt}ul.ev b{color:#b4480c;margin-right:2pt}'+
+    'main{display:grid;grid-template-columns:1fr 1fr;column-gap:5mm;align-items:start}'+
+    'section{margin-bottom:3pt;break-inside:avoid}'+
+    'h2{break-after:avoid;margin:0 0 1pt;font-size:9.5pt;color:#fff;background:#14305a;padding:1pt 5pt;border-radius:2pt}'+
+    'tbody{break-inside:avoid}table{width:100%;border-collapse:collapse}tbody:nth-of-type(even){background:#f1f4f8}tbody{border-bottom:.5pt solid #c9d1db}'+
+    'td{padding:.45pt 3pt;vertical-align:top}td.n{width:auto;font-weight:700;vertical-align:middle}'+
+    'td.q{width:9%;white-space:nowrap;color:#4a5563;text-align:right}'+
+    'td.l{width:13%;white-space:nowrap;text-align:right;color:#98a2af;font-size:7.6pt}'+
+    'td.s{width:15%;white-space:nowrap;text-align:right;font-weight:800;color:#d4321e;font-size:9pt}'+
+    '.mk{color:#14305a}.md{display:block;font-weight:400;font-size:7.6pt;color:#4a5563}'+
+    'em{display:block;font-style:normal;font-weight:400;font-size:6.9pt;color:#b4480c;line-height:1.15}'+
+    'footer{margin-top:2pt;font-size:6.8pt;color:#5f6b7a;border-top:.5pt solid #e3e7ec;padding-top:2pt}'+
+    'html,body{height:1047px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}#fit{transform-origin:0 0}';
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>'+esc2(d.shop)+' 콘택트렌즈 가격표</title><style>'+css+'</style></head><body>'+
+    '<div id="fit"><header><h1>'+esc2(d.shop)+' 콘택트렌즈 가격표</h1>'+(d.month?'<span class="mo">'+esc2(d.month)+' 가격</span>':'')+'</header>'+
+    (evs?'<ul class="ev">'+evs+'</ul>':'')+
+    '<main><div class="col">'+cols[0].join('')+'</div><div class="col">'+cols[1].join('')+'</div></main>'+
+    '<footer>'+esc2(d.footer||'')+'</footer></div></body></html>';
+}
+/* make-a4.js의 "A4 한 장에 꽉 차게" 계산과 같음 (인쇄용 창 안에서 실행) */
+function a4Fit(doc){
+  var W=748,H=1043,f=doc.getElementById('fit'),lo=1,hi=1.8;
+  function fits(z){f.style.width=(W/z)+'px';f.style.transform='scale('+z+')';return f.offsetHeight*z<=H}
+  for(var i=0;i<16;i++){var m=(lo+hi)/2;if(fits(m))lo=m;else hi=m}
+  fits(lo);
+  var cols=f.querySelectorAll('.col'),pad=[0.6,0.6],target=0,i2,k;
+  for(i2=0;i2<cols.length;i2++)target=Math.max(target,cols[i2].offsetHeight);
+  target+=H/lo-f.offsetHeight;
+  for(k=0;k<6;k++){for(i2=0;i2<cols.length;i2++){
+    var c=cols[i2],extra=target-c.offsetHeight,trs=c.querySelectorAll('tr');
+    if(extra<0.5||!trs.length)continue;
+    pad[i2]+=extra/trs.length/2;
+    var tds=c.querySelectorAll('td');for(var j=0;j<tds.length;j++){tds[j].style.paddingTop=tds[j].style.paddingBottom=pad[i2]+'px'}
+  }}
+  while(f.offsetHeight*lo>H&&lo>1)fits(lo-=0.002);
+}
+acts.a4print=function(el){
+  if(/claude/.test(location.hostname)){el.textContent='매장 PC 아이북에서 인쇄돼요';setTimeout(function(){el.textContent='A4 가격표 인쇄'},3000);return}
+  var old=document.getElementById('a4-frame');if(old)old.remove();
+  var fr=document.createElement('iframe');fr.id='a4-frame';fr.setAttribute('aria-hidden','true');
+  fr.style.cssText='position:fixed;left:-10000px;top:0;width:800px;height:1123px;border:0';
+  document.body.appendChild(fr);
+  var doc=fr.contentDocument;doc.open();doc.write(a4Html(S));doc.close();
+  setTimeout(function(){a4Fit(doc);fr.contentWindow.focus();fr.contentWindow.print()},300);
+};
+/* x149 끝 */
 app.addEventListener('focusin',function(ev){if(ev.target.dataset&&(ev.target.dataset.path||ev.target.dataset.npath)) focusSnap=JSON.stringify(S)});
 function onField(ev){
   var t=ev.target,p=t.dataset&&t.dataset.path; if(!p) return;
