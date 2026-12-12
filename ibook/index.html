@@ -2044,6 +2044,135 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 .ct-gh.cr-band>span{margin-left:auto;color:#fff;opacity:.9;font-size:15px;font-weight:700}
 .ct:has(.cr){container-type:inline-size}
 /* x152 CSS 끝 */
+
+/* x153 어린이 라인업형 */
+.kl-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:min(18px,1.196cqi);margin-top:min(8px,0.532cqi)}
+.kl-myo{grid-template-rows:auto auto auto auto auto auto auto 1fr}
+.kl-card{grid-row:span 8;display:grid;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1px solid #e3e9f3;border-radius:min(22px,1.462cqi);box-shadow:0 min(10px,0.664cqi) min(26px,1.728cqi) rgba(30,60,120,.10);overflow:hidden}
+.kl-band{display:flex;align-items:center;gap:min(10px,0.664cqi);min-height:min(64px,4.252cqi);padding:0 min(16px,1.063cqi);background:linear-gradient(90deg,var(--c),var(--c2));color:#fff;border-radius:min(22px,1.462cqi) min(22px,1.462cqi) 0 0}
+.kl-bn{font-size:min(24px,1.595cqi);font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl-age{margin-left:auto;flex:none;padding:4px min(10px,0.664cqi);border-radius:min(999px,66.379cqi);background:#fff;color:var(--c);font-size:min(13px,0.864cqi);font-weight:800;white-space:nowrap}
+.kl-logo{flex:none;font-weight:900;white-space:nowrap}
+.kl-zeiss{padding:min(5px,0.332cqi) min(6px,0.399cqi);border:2px solid #fff;border-radius:3px;font-family:Georgia,'Times New Roman',serif;font-size:min(15px,0.997cqi);letter-spacing:.02em}
+.kl-hoya{font-size:min(22px,1.462cqi);letter-spacing:.06em}
+.kl-ess{display:flex;align-items:center;gap:4px;font-size:min(18px,1.196cqi);font-weight:700;letter-spacing:-.01em}
+.kl-ess i{display:grid;place-items:center;width:min(24px,1.595cqi);height:min(24px,1.595cqi);border-radius:50%;background:#fff;color:var(--c);font-style:normal;font-weight:900;font-size:min(17px,1.13cqi)}
+.kl-kr{padding:min(5px,0.332cqi) min(12px,0.797cqi);border-radius:min(999px,66.379cqi);background:rgba(255,255,255,.28);font-size:min(15px,0.997cqi);font-weight:800}
+.kl-pic{display:grid;place-items:center;padding:min(18px,1.196cqi) min(18px,1.196cqi) 4px}
+.kl-pic img{width:72%;max-width:min(220px,14.618cqi);aspect-ratio:1/1;object-fit:contain;border-radius:50%}
+.kl-name{margin:min(8px,0.532cqi) min(12px,0.797cqi) min(10px,0.664cqi);text-align:center;font-size:min(30px,1.993cqi);font-weight:800;letter-spacing:-.03em;color:#1b2440}
+.kl-chips{display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:min(8px,0.532cqi);padding:0 min(14px,0.93cqi) min(14px,0.93cqi)}
+.kl-chip{min-width:min(72px,4.784cqi);padding:min(6px,0.399cqi) min(14px,0.93cqi);border:1px solid #d6deeb;border-radius:min(999px,66.379cqi);background:#f6f8fc;color:#33405c;font:inherit;font-size:min(17px,1.13cqi);font-weight:700;cursor:pointer}
+.kl-chip.on{background:#fff;border-color:var(--c);color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.kl-chip.solo{cursor:default}
+.kl-price{padding:0 min(18px,1.196cqi) min(14px,0.93cqi)}
+.kl-pr{display:flex;flex-direction:column;gap:min(6px,0.399cqi)}
+.kl-pr .ln{margin:0}
+.kl-pr .now b{font-size:min(32px,2.126cqi)}
+.kl-pr .was{font-size:min(17px,1.13cqi)}
+.kl-rg{display:flex;padding:0 min(18px,1.196cqi) min(14px,0.93cqi)}
+.kl-stat{display:flex;margin:0 min(16px,1.063cqi) min(14px,0.93cqi);padding:min(12px,0.797cqi) min(8px,0.532cqi);border-radius:min(16px,1.063cqi);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.kl-stat>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.kl-stat>div+div{border-left:1px solid color-mix(in srgb,var(--c) 25%,#fff)}
+.kl-stat span{font-size:min(16px,1.063cqi);font-weight:700;color:#3b4560}
+.kl-stat b{font-size:min(40px,2.658cqi);font-weight:900;line-height:1.1;color:var(--c);letter-spacing:-.02em}
+.kl-stat b small{font-size:min(22px,1.462cqi)}
+.kl-stat b.kl-txt{font-size:min(20px,1.329cqi);line-height:1.3}
+.kl-stat.kl-empty{background:none}
+.kl-feat{margin:0 min(16px,1.063cqi) min(16px,1.063cqi);padding:min(12px,0.797cqi) min(14px,0.93cqi);border-radius:min(16px,1.063cqi);background:#f5f7fb;align-self:stretch}
+.kl-fh{display:flex;align-items:center;gap:min(8px,0.532cqi);margin-bottom:min(8px,0.532cqi);font-size:min(20px,1.329cqi);font-weight:800;color:#1b2440}
+.kl-fh svg{width:min(24px,1.595cqi);height:min(24px,1.595cqi);fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kl-fr{display:grid;grid-template-columns:min(22px,1.462cqi) auto 1fr;align-items:start;gap:min(8px,0.532cqi);padding:min(6px,0.399cqi) 0;font-size:min(15px,0.997cqi);line-height:1.4;color:#3b4560}
+.kl-fr b{font-size:min(16px,1.063cqi);font-weight:800;color:#1b2440;white-space:nowrap}
+.kl-ck{width:min(22px,1.462cqi);height:min(22px,1.462cqi);color:var(--c)}
+.kl-gen{gap:min(18px,1.196cqi)}
+.kl-gcard{background:#fff;border:1px solid #e3e9f3;border-radius:min(22px,1.462cqi);box-shadow:0 min(10px,0.664cqi) min(26px,1.728cqi) rgba(30,60,120,.10);overflow:hidden}
+.kl-gband{display:grid;place-items:center;min-height:min(64px,4.252cqi);background:linear-gradient(90deg,var(--c),var(--c2));color:#fff;font-size:min(30px,1.993cqi);font-weight:800;letter-spacing:-.02em}
+.kl-gbody{display:flex;align-items:center;gap:min(18px,1.196cqi);padding:min(22px,1.462cqi) min(24px,1.595cqi) min(26px,1.728cqi)}
+.kl-glens{flex:none;width:min(150px,9.967cqi);aspect-ratio:1/1;background:center/contain no-repeat}
+.kl-gpr{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end}
+.kl-gpr .now b{font-size:min(44px,2.924cqi)}
+.kl-gpr .was{font-size:min(19px,1.262cqi)}
+.kl-gpr .none{font-size:min(17px,1.13cqi)}
+/* 띠·굴절률 버튼이 좁은 카드에서 넘치지 않게 */
+.kl-band{gap:min(8px,0.532cqi);padding:0 min(12px,0.797cqi)}
+.kl-bn{font-size:min(21px,1.395cqi)}
+.kl-zeiss{font-size:min(12px,0.797cqi);padding:4px min(5px,0.332cqi)}
+.kl-hoya{font-size:min(19px,1.262cqi)}
+.kl-ess{font-size:min(16px,1.063cqi)}
+.kl-age{font-size:min(12px,0.797cqi);padding:3px min(8px,0.532cqi)}
+.kl-chips{flex-wrap:nowrap;gap:min(6px,0.399cqi);padding:0 min(10px,0.664cqi) min(14px,0.93cqi)}
+.kl-chip{min-width:0;padding:min(5px,0.332cqi) min(11px,0.731cqi);font-size:min(15px,0.997cqi);white-space:nowrap}
+/* 가격: 시안처럼 빨간 큰 숫자 + 할인율 알약 */
+.kl-pr .now,.kl-gpr .now{display:flex;align-items:baseline;gap:4px;color:#e0262f}
+.kl-pr .now b,.kl-gpr .now b{color:#e0262f;letter-spacing:-.02em}
+.kl-pr .now small,.kl-gpr .now small{font-size:min(20px,1.329cqi);font-weight:800;color:#e0262f}
+.kl-pr .off,.kl-gpr .off{margin-left:auto;align-self:center;padding:4px min(10px,0.664cqi);border-radius:min(999px,66.379cqi);background:#fdecec;color:#e0262f;font-size:min(16px,1.063cqi);font-weight:800}
+.kl-pr .off::before,.kl-gpr .off::before{content:'↓ '}
+.kl-pr .now.plain b,.kl-pr .now.plain small{color:#1b2440}
+.kl-pr .pre{font-size:min(15px,0.997cqi);font-weight:700;color:#5b6478}
+.kl-wrap{container-type:inline-size}
+/* x153 CSS 끝 */
+
+/* x154 누진 라인업형 */
+.pg-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto auto auto auto auto 1fr;gap:min(16px,1.063cqi)}
+.pg-card{grid-row:span 6;display:grid;grid-template-rows:subgrid;row-gap:0;background:#fff;border:1px solid #e3e9f3;border-radius:min(20px,1.329cqi);box-shadow:0 min(10px,0.664cqi) min(24px,1.595cqi) rgba(30,60,120,.10);overflow:hidden}
+.pg-band{display:flex;align-items:center;justify-content:center;gap:min(8px,0.532cqi);min-height:min(58px,3.854cqi);padding:0 min(10px,0.664cqi);background:linear-gradient(90deg,var(--c),var(--c2));color:#fff;font-size:min(24px,1.595cqi);font-weight:800;letter-spacing:-.02em;text-align:center}
+.pg-band span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-bi{flex:none;width:min(26px,1.728cqi);height:min(26px,1.728cqi)}
+.pg-pic{margin:min(12px,0.797cqi) min(12px,0.797cqi) 0;border-radius:min(14px,0.93cqi);overflow:hidden;background:#eef2f8;aspect-ratio:16/10;cursor:zoom-in}
+.pg-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-nm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(6px,0.399cqi);padding:min(14px,0.93cqi) min(8px,0.532cqi) min(8px,0.532cqi);text-align:center}
+.pg-nm .name{margin:0;font-size:min(26px,1.728cqi);font-weight:800;letter-spacing:-.03em;color:#1b2440;line-height:1.2}
+.pg-must{padding:3px min(12px,0.797cqi);border-radius:min(999px,66.379cqi);background:#e0262f;color:#fff;font-size:min(14px,0.93cqi);font-weight:800}
+.pg-price{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px min(12px,0.797cqi) min(14px,0.93cqi)}
+.pg-price .ln{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:min(8px,0.532cqi);margin:0}
+.pg-price .was{grid-column:1;grid-row:1;font-size:min(17px,1.13cqi);color:#7a8296}
+.pg-price .now{display:contents}
+.pg-price .now b{grid-column:1/-1;grid-row:2;justify-self:center;font-size:min(36px,2.392cqi);font-weight:900;color:#e0262f;letter-spacing:-.02em}
+.pg-price .now small{display:none}
+.pg-price .now b::after{content:'원';font-size:min(18px,1.196cqi);font-weight:800;margin-left:2px}
+.pg-price .off{grid-column:2;grid-row:1;padding:3px min(9px,0.598cqi);border-radius:min(999px,66.379cqi);background:#e0262f;color:#fff;font-size:min(15px,0.997cqi);font-weight:800}
+.pg-price .off::before{content:'↓'}
+.pg-price .now.plain b{color:#1b2440}
+.pg-price .pre,.pg-price .ph-tag{justify-self:center;font-size:min(14px,0.93cqi);color:#5b6478}
+.pg-price .none{font-size:min(15px,0.997cqi);color:#7a8296}
+.pg-rec{list-style:none;margin:0 min(12px,0.797cqi);padding:min(12px,0.797cqi) 4px 4px;border-top:1px solid #edf1f7;display:flex;flex-direction:column;gap:min(10px,0.664cqi)}
+.pg-rec li{display:grid;grid-template-columns:min(22px,1.462cqi) 1fr;gap:min(8px,0.532cqi);align-items:start;font-size:min(16px,1.063cqi);line-height:1.4;color:#2a3350;font-weight:600}
+.pg-ck{width:min(22px,1.462cqi);height:min(22px,1.462cqi);color:#1d80e6;margin-top:1px}
+.pg-kv{margin:0;padding:min(8px,0.532cqi) min(16px,1.063cqi) min(16px,1.063cqi);display:flex;flex-direction:column;gap:4px;align-self:end}
+.pg-kv div{display:flex;justify-content:space-between;gap:min(8px,0.532cqi);font-size:min(14px,0.93cqi);line-height:1.4}
+.pg-kv dt{color:#7a8296;font-weight:700;white-space:nowrap}
+.pg-kv dd{margin:0;color:#2a3350;font-weight:700;text-align:right}
+.pg-kv dd.pg-star{color:#f2a51a;letter-spacing:.05em}
+.pg-co{display:flex;align-items:center;gap:min(22px,1.462cqi);margin:4px 0 min(14px,0.93cqi);padding:min(6px,0.399cqi) min(8px,0.532cqi)}
+.pg-logo{display:flex;flex-direction:column;align-items:center;flex:none}
+.pg-logo svg{width:min(64px,4.252cqi);height:min(40px,2.658cqi)}
+.pg-logo b{margin-top:-2px;font-size:min(21px,1.395cqi);font-weight:800;color:#24324f;letter-spacing:-.01em}
+.pg-co h2{margin:0;padding:4px min(22px,1.462cqi);border-left:2px solid #c8d2e2;border-right:2px solid #c8d2e2;font-size:min(42px,2.791cqi);font-weight:900;color:#1b2a52;letter-spacing:-.03em;white-space:nowrap}
+.pg-co p{margin:0;font-size:min(19px,1.262cqi);color:#2a3350;line-height:1.5}
+.pg-sec>.note,.pg-notes{display:flex;align-items:center;gap:min(14px,0.93cqi);margin:min(18px,1.196cqi) 0 0;padding:min(16px,1.063cqi) min(26px,1.728cqi);border:1px solid #e3e9f3;border-radius:min(999px,66.379cqi);background:#fff;box-shadow:0 min(6px,0.399cqi) min(18px,1.196cqi) rgba(30,60,120,.08);font-size:min(18px,1.196cqi);font-weight:700;color:#1b2440}
+.pg-sec>.note::before,.pg-notes::before{content:'';flex:none;width:4px;height:min(24px,1.595cqi);border-radius:2px;background:#1d80e6}
+.pg-notes h2{display:none}
+.pg-notes ul{display:flex;flex-wrap:wrap;gap:4px min(16px,1.063cqi);margin:0;padding:0;list-style:none}
+.pg-notes li{margin:0;padding:0}
+.pg-notes li::before{display:none}
+.pg-notes li+li{font-size:min(16px,1.063cqi);font-weight:600;color:#5b6478}
+/* 띠 글자(.grade 기본 작은 글씨 덮기) · 이름 크기 · 옵션 띠 가격 */
+.pg-band .grade{margin:0;padding:0;background:none;color:#fff;font-size:inherit;font-weight:inherit;letter-spacing:inherit}
+.pg-nm .name{font-size:min(23px,1.528cqi)}
+.pg-notes .price{display:inline-flex;align-items:baseline;gap:min(8px,0.532cqi);font-size:min(18px,1.196cqi)}
+.pg-notes .pre{font-size:min(18px,1.196cqi);font-weight:800;color:#1b2440}
+.pg-notes .was{font-size:min(16px,1.063cqi);color:#7a8296;text-decoration:line-through}
+.pg-notes .now{font-size:min(20px,1.329cqi);font-weight:900;color:#e0262f}
+.pg-notes .now small{font-size:min(16px,1.063cqi)}
+.pg-notes .off{margin-left:min(6px,0.399cqi);padding:2px min(8px,0.532cqi);border-radius:min(999px,66.379cqi);background:#e0262f;color:#fff;font-size:min(13px,0.864cqi);font-weight:800}
+.pg-notes .off::before{content:'↓'}
+/* 등급 없는 표(국산): 띠에 이름이 있으니 아래 이름은 숨김 (필수 배지는 남김) */
+.pg-nm0 .name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pg-nm0{padding:min(6px,0.399cqi) min(8px,0.532cqi) 0}
+.pg-wrap{container-type:inline-size}
+/* x154 CSS 끝 */
 </style>
 <div id="app"></div>
 <script type="application/json" id="page-data">{
@@ -6831,6 +6960,8 @@ function lxReader(s){
   }));
 }
 function cardsView(s){
+  if(ui.tab==='kids'){var kl=klView(s);if(kl)return kl} /* x153 */
+  if(ui.tab==='progressive'){var pg=pgView(s);if(pg)return pg} /* x154 */
   if(LX_TABS[ui.tab]){var lx=lxView(s);if(lx)return lx}
   var prods=s.columns.slice(1),idxRow=null,idxRows=[],rgRows=[],picRow=null,info=[];
   s.rows.forEach(function(r){
@@ -6866,6 +6997,7 @@ function tableView(s){
 function companyView(s){
   var ls=String(s.text||'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
   if(!ls.length) return '';
+  if(ls.length===1&&ui.tab==='progressive'&&!ui.edit){var pc=pgCo(s);if(pc)return pc} /* x154 */
   if(ls.length===1) return '<p class="co-line"><b>'+esc(String(s.title||'').replace(/\s*회사 소개\s*/,'')||'브랜드')+'</b><span>'+esc(ls[0])+'</span></p>';
   var rows=ls.slice(1).map(function(l){var i=l.indexOf(':');return i>0?'<div><dt>'+esc(l.slice(0,i).trim())+'</dt><dd>'+esc(l.slice(i+1).trim())+'</dd></div>':'<div><dd class="full">'+esc(l)+'</dd></div>'}).join('');
   return '<section class="co"><div class="co-h"><span class="co-k">브랜드 이야기</span><h2>'+esc(s.title)+'</h2><p>'+esc(ls[0])+'</p></div>'+(rows?'<dl>'+rows+'</dl>':'')+'</section>';
@@ -6934,9 +7066,9 @@ function rgPlace(){
   el.style.left=left+'px';el.style.top=Math.max(8,Math.min(r.top,vh-h-8))+'px';
 }
 function rgOpen(chip){
-  var card=chip.closest('.card'),pv=chip.querySelector('.rg-pv');if(!card||!pv)return;
+  var card=chip.closest('.card,.kl-card'),pv=chip.querySelector('.rg-pv');if(!card||!pv)return;
   var same=RGF&&RGF.chip===chip;rgClose();if(same)return;
-  var el=document.createElement('div'),nm=card.querySelector('.name');
+  var el=document.createElement('div'),nm=card.querySelector('.name,.kl-name');
   el.className='rg-float';el.setAttribute('role','dialog');el.setAttribute('aria-label','도수 범위');
   el.innerHTML='<div class="rg-fh"><b>'+(nm?esc(nm.textContent):'도수 범위')+'</b><button type="button" class="rg-x" aria-label="닫기">✕</button></div>'+pv.innerHTML;
   document.body.appendChild(el);card.classList.add('rg-sel');chip.setAttribute('aria-expanded','true');
@@ -6956,7 +7088,7 @@ function notesView(s){
   if(/난시 추가/.test(s.title||'')) return astigNoteView(s);
   var items=String(s.text||'').split('\n').filter(function(l){return l.trim()});
   if(!items.length) return '';
-  return '<section class="notes">'+(s.title?'<h2>'+esc(s.title)+'</h2>':'')+'<ul>'+items.map(function(l){return '<li>'+fmtLine(l)+'</li>'}).join('')+'</ul></section>';
+  return '<section class="notes'+(ui.tab==='progressive'&&!ui.edit?' pg-notes':'')+'">'+(s.title?'<h2>'+esc(s.title)+'</h2>':'')+'<ul>'+items.map(function(l){return '<li>'+fmtLine(l)+'</li>'}).join('')+'</ul></section>';
 }
 /* 거리별 시야 안내 카드 (블록 종류 zones, x109): 원거리·중간거리·근거리 카드를 가로로 */
 var ZN_ICO={
@@ -7042,7 +7174,7 @@ function secBody(s){return s.type==='zones'?zonesView(s):s.type==='images'?image
 function secView(s,showTitle){
   if(s.type==='notes') return /회사 소개/.test(s.title||'')?companyView(s):notesView(s);
   var body=secBody(s); if(!body) return '';
-  return '<section class="sec">'+(showTitle&&s.title?'<h2>'+esc(s.title)+'</h2>':'')+body+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</section>';
+  return '<section class="sec'+(ui.tab==='progressive'?' pg-sec':'')+'">'+(showTitle&&s.title?'<h2>'+esc(s.title)+'</h2>':'')+body+(s.note?'<p class="note">'+esc(s.note)+'</p>':'')+'</section>';
 }
 function viewsOf(c){
   var vs=[],top=[],notes=[],last=null;
@@ -7259,7 +7391,7 @@ function pzClose(){if(PZ){PZ.remove();PZ=null;document.body.style.overflow=''}}
 function pzOpen(cs,on){
   pzClose();
   var title=cs.dataset.pzt||'누진다초점';
-  var items=[].map.call(cs.querySelectorAll('.card'),function(c){var im=c.querySelector('.pic img'),n=c.querySelector('.name'),g=c.querySelector('.grade');
+  var items=[].map.call(cs.querySelectorAll('.card,.pg-card'),function(c){var im=c.querySelector('.pic img'),n=c.querySelector('.name'),g=c.querySelector('.grade');
     return im?'<figure class="'+(c===on?'on':'')+'"><img src="'+im.src+'" alt="'+esc(n?n.textContent:'')+' 누진 범위"><figcaption>'+(g?'<span>'+esc(g.textContent)+'</span>':'')+'<b>'+esc(n?n.textContent:'')+'</b></figcaption></figure>':''}).join('');
   PZ=document.createElement('div');PZ.className='pz-layer';PZ.setAttribute('role','dialog');PZ.setAttribute('aria-modal','true');PZ.setAttribute('aria-label',title+' 누진 범위 크게 보기');
   PZ.innerHTML='<div class="pz"><div class="pz-h"><h2>'+esc(title)+' · 누진 범위</h2><button type="button" class="btn" data-pz="close">닫기</button></div><div class="pz-grid">'+items+'</div></div>';
@@ -7270,8 +7402,9 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-pz]');
   if(PZ&&(e.target===PZ||(b&&b.dataset.pz==='close'))){pzClose();return}
   if(!b||b.dataset.pz!=='open')return;
-  var card=b.closest('.card'),cs=card?card.closest('.cards'):(b.closest('.pz-bar')||{}).nextElementSibling;
-  if(cs&&cs.classList.contains('cards'))pzOpen(cs,card);
+  var card=b.closest('.card,.pg-card'),cs=card?card.closest('.cards,.pg-grid'):(b.closest('.pz-bar')||{}).nextElementSibling;
+  if(cs&&cs.classList.contains('pg-wrap'))cs=cs.firstElementChild; /* x154 */
+  if(cs&&(cs.classList.contains('cards')||cs.classList.contains('pg-grid')))pzOpen(cs,card);
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&PZ)pzClose()});
 app.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('cmp-layer')){cmpReset();render()}});
@@ -9172,6 +9305,132 @@ app.addEventListener('click',function(ev){
   var el=ev.target.closest('[data-act]'); if(!el||el.disabled) return;
   var f=acts[el.dataset.act]; if(f) f(el,ev);
 });
+/* ---------- 누진다초점 라인업형 (Ver.8, x154, 사장님 시안 12-12) ----------
+   시안은 모양만 따름 (글자·숫자·가격은 아이북 표 그대로). 수입(에실로)·국산·국산 변색 표 모두 (사장님 "국산도 같은 모양").
+   색 띠(등급, 최고급형 = 왕관, 프리미엄 = 다이아) + 누진 범위 그림(누르면 크게 비교, x113) + 이름 · 필수 배지 + 큰 가격 + 추천 대상 체크 + 나머지 줄.
+   등급이 없는 표(국산)는 띠에 제품 이름. 일반/변색 단추는 x146 lxPrice로 그대로. */
+var PG_PAL=[['#43a82e','#6cc443'],['#16a88f','#2fc4a6'],['#13a9e6','#3fc6f3'],['#1d80e6','#3a9cf2'],['#1659d6','#2f77ee'],['#5a3fd8','#7a5df0'],['#7a3fd8','#9a5ff0']];
+function pgPal(n){if(n>=PG_PAL.length)return PG_PAL;var o=[];for(var i=0;i<n;i++)o.push(PG_PAL[Math.round(i*(PG_PAL.length-1)/Math.max(1,n-1))]);return o}
+var PG_ICO={
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="currentColor"/><path d="M5 20.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  dia:'<path d="M6.5 4h11L21 9l-9 11L3 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'};
+var PG_CK='<svg class="pg-ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function pgView(s){
+  if(ui.tab!=='progressive'||ui.edit||s.type!=='table'||!s.columns)return '';
+  var prods=s.columns.slice(1),pal=pgPal(prods.length),idxRow=null,picRow=null,info=[];
+  s.rows.forEach(function(r){
+    if(isIdx(r[0])){if(bucket(r[0])===ui.ri)idxRow=r;return}
+    if(r.slice(1).some(function(v){return imgId(v)})){if(!picRow)picRow=r;return}
+    if(String(r[0]||'').trim())info.push(r);
+  });
+  var rec=info.filter(function(r){return /^(추천 대상|특징)$/.test(String(r[0]).trim())})[0];
+  var rest=info.filter(function(r){return r!==rec});
+  var cards=prods.map(function(col,j){
+    var p=String(col).split('\n'),name=p[0].trim(),grade=p.slice(1).join(' ').trim(),must='',mm=/\s*\(([^)]*(?:필수|종료)[^)]*)\)\s*/.exec(name);
+    if(mm){must=mm[1].replace(/값\s*필수/,'값 필수');name=name.replace(mm[0],' ').trim()}
+    var C=pal[j],pic=picRow&&imgId(picRow[j+1]);
+    var ico=/최고급/.test(grade)?'crown':/프리미엄/.test(grade)?'dia':'';
+    var band=grade?(ico?'<svg class="pg-bi" viewBox="0 0 24 24" aria-hidden="true">'+PG_ICO[ico]+'</svg>':'')+'<span class="grade">'+esc(grade)+'</span>':'<span>'+esc(name)+'</span>';
+    var recs=rec?String(rec[j+1]==null?'':rec[j+1]).split('\n').map(function(l){return l.trim()}).filter(function(l){return l&&l!=='-'}):[];
+    var kv=rest.map(function(r){var v=String(r[j+1]==null?'':r[j+1]).trim();if(!v||v==='-')return '';
+      return '<div><dt>'+esc(r[0])+'</dt><dd'+(/★|☆/.test(v)?' class="pg-star"':'')+'>'+esc(v).replace(/\n/g,'<br>')+'</dd></div>'}).join('');
+    return '<article class="pg-card" style="--c:'+C[0]+';--c2:'+C[1]+'">'+
+      '<header class="pg-band">'+band+'</header>'+
+      '<div class="pic pg-pic"'+(pic?' data-pz="open" title="크게 보기"':'')+'>'+(pic?'<img src="'+IMG[pic]+'" alt="'+esc(name)+' 누진 범위" loading="lazy">':'')+'</div>'+
+      '<div class="pg-nm'+(grade?'':' pg-nm0')+'"><h3 class="name">'+esc(name)+'</h3>'+(must?'<span class="pg-must">'+esc(must)+'</span>':'')+'</div>'+
+      '<div class="pg-price">'+lxPrice(s,col,j,idxRow)+'</div>'+
+      '<ul class="pg-rec">'+recs.map(function(l){return '<li>'+PG_CK+'<span>'+esc(l)+'</span></li>'}).join('')+'</ul>'+
+      '<dl class="pg-kv">'+kv+'</dl>'+
+    '</article>';
+  });
+  return '<div class="pz-bar"><button type="button" class="btn pz-open" data-pz="open">누진 범위 크게 비교</button></div>'+
+    '<div class="pg-wrap"><div class="pg-grid" data-pzt="'+esc(s.title||'')+'" style="--n:'+prods.length+'">'+cards.join('')+'</div></div>';
+}
+/* 회사 소개 한 줄 = 시안 머리줄 (로고 + 큰 이름 + 소개) */
+function pgCo(s){
+  var t=String(s.text||'').trim();if(!t||/\n/.test(t))return '';
+  var nm=String(s.title||'').replace(/\s*회사 소개\s*/,'').trim();
+  var logo=/에실로/.test(nm)?'<span class="pg-logo"><svg viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="32" cy="18" rx="27" ry="16" fill="#1a73e8"/><path d="M21 19.5h22c0-6.5-4.8-10.5-11-10.5s-11.5 4.5-11.5 10 4.8 10 11.8 10c4 0 7.4-1.4 9.7-3.6" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg><b>essilor</b></span>':'';
+  return '<div class="pg-co">'+logo+'<h2>'+esc(nm)+'</h2><p>'+esc(t)+'</p></div>';
+}
+/* x154 끝 */
+/* ---------- 어린이 · 근시 관리 라인업형 (Ver.8, x153, 사장님 시안 12-12) ----------
+   시안은 모양만 따름 (글자·숫자·가격은 아이북 표 그대로, 사장님 12-12).
+   근시 억제 렌즈: 브랜드 색 띠 + 렌즈 모양 그림 + 이름 + 굴절률 버튼(누르면 그 가격) + 효과 상자 + 특징.
+     열 제목에 "종료"가 있는 제품(마이오비전)은 카드에서 뺌 (사장님 "시안대로 빼기", 표 데이터는 남김).
+   어린이 원시 · 일반 안경: 색 띠 + 렌즈 그림 + 고른 굴절률 가격 (굴절률 버튼은 위쪽 기존 것). */
+var KL_BR=[
+  [/마이오\s*케어|마이오비전/,{logo:'zeiss',c:'#1d5fd6',c2:'#2f86f0'}],
+  [/마이오스마트/,{logo:'hoya',c:'#1597e0',c2:'#36b9f2'}],
+  [/스텔리스트/,{logo:'essilor',c:'#0ea58e',c2:'#2cc6aa'}],
+  [/./,{logo:'kr',c:'#7b4ce0',c2:'#a07af2'}]];
+function klBrand(name){for(var i=0;i<KL_BR.length;i++)if(KL_BR[i][0].test(name))return KL_BR[i][1];return KL_BR[KL_BR.length-1][1]}
+function klLogo(k){
+  if(k==='zeiss')return '<span class="kl-logo kl-zeiss">ZEISS</span>';
+  if(k==='hoya')return '<span class="kl-logo kl-hoya">HOYA</span>';
+  if(k==='essilor')return '<span class="kl-logo kl-ess"><i>e</i>essilor</span>';
+  return '<span class="kl-logo kl-kr">국내</span>';
+}
+function klRow(s,re){for(var i=0;i<s.rows.length;i++)if(re.test(String(s.rows[i][0]==null?'':s.rows[i][0]).trim()))return s.rows[i];return null}
+function klCell(r,j){var v=r?String(r[j+1]==null?'':r[j+1]).trim():'';return v==='-'||v==='–'?'':v}
+var KL_CK='<svg class="kl-ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function klView(s){
+  if(ui.tab!=='kids'||s.type!=='table'||!s.columns)return '';
+  if(/근시/.test(s.title||''))return '<div class="kl-wrap">'+klMyo(s)+'</div>';
+  if(/원시|일반/.test(s.title||''))return '<div class="kl-wrap">'+klGen(s)+'</div>';
+  return '';
+}
+/* 효과 "근시 억제 52%" → 이름표 + 큰 숫자 (숫자가 없으면 글자 그대로) */
+function klStat(t){
+  if(!t)return '<div class="kl-stat kl-empty"></div>';
+  var parts=t.split('\n').map(function(l){return l.trim()}).filter(Boolean).slice(0,2);
+  return '<div class="kl-stat kl-s'+parts.length+'">'+parts.map(function(l){var m=/^(.*?)\s*(약\s*)?(\d+(?:\.\d+)?\s*%)\s*$/.exec(l);
+    return m?'<div><span>'+esc(m[1])+'</span><b>'+(m[2]?'<small>약 </small>':'')+esc(m[3].replace(/\s/g,''))+'</b></div>':'<div><b class="kl-txt">'+esc(l)+'</b></div>'}).join('')+'</div>';
+}
+function klMyo(s){
+  var cols=s.columns.slice(1),idx=s.rows.filter(function(r){return isIdx(r[0])}),rg=s.rows.filter(function(r){return /^도수\s*1\./.test(String(r[0]).trim())});
+  var rPic=klRow(s,/^렌즈 모양$/),rEff=klRow(s,/^효과$/),rW=klRow(s,/^제품 보증$/),rC=klRow(s,/^인증$/),rD=klRow(s,/^렌즈 설계$/),rZ=klRow(s,/^중심부 크기$/);
+  var cards=[];
+  cols.forEach(function(col,j){
+    var nm=String(col).split('\n'),name=nm[0].trim(),sub=nm.slice(1).join(' ').trim();
+    if(/종료/.test(name))return;
+    var B=klBrand(name),groups=riGroups(idx,j,rg).map(riSlot),seen={};
+    groups=groups.filter(function(g){if(seen[g.k])return false;seen[g.k]=1;return true});
+    var pic=rPic&&imgId(rPic[j+1]);
+    var chips=groups.length>1?'<div class="kl-chips">'+groups.map(function(g,i){return '<button type="button" class="kl-chip'+(i?'':' on')+'" data-act="klRi" data-i="'+i+'">'+esc(g.k)+'</button>'}).join('')+'</div>'
+      :'<div class="kl-chips">'+groups.map(function(g){return '<span class="kl-chip on solo">'+esc(g.k)+'</span>'}).join('')+'</div>';
+    var prices=groups.length?groups.map(function(g,i){return '<div class="kl-pr"'+(i?' hidden':'')+'><div class="kl-pv">'+priceBlock(g.v)+'</div>'+'</div>'}).join(''):'<div class="kl-pr"><span class="none">매장에 문의해 주세요</span></div>';
+    /* 도수 범위 버튼은 가격 아래 따로 한 줄 = 카드끼리 같은 높이 (12-12 사장님) */
+    var rgs='<div class="kl-rg">'+groups.map(function(g,i){return '<span class="kl-rgi"'+(i?' hidden':'')+'>'+(g.rg?rgChip(g.rg):'')+'</span>'}).join('')+'</div>';
+    var feats=[['무상교체',klCell(rW,j)],['인증',klCell(rC,j)],['설계',klCell(rD,j).split('\n')[0]],['중심부',klCell(rZ,j)]].filter(function(f){return f[1]});
+    cards.push({kr:B.logo==='kr',h:'<article class="kl-card" style="--c:'+B.c+';--c2:'+B.c2+'">'+
+      '<header class="kl-band">'+klLogo(B.logo)+'<b class="kl-bn">'+esc(name)+'</b>'+(sub?'<span class="kl-age">'+esc(sub)+'</span>':'')+'</header>'+
+      '<div class="kl-pic">'+(pic?'<img src="'+IMG[pic]+'" alt="">':'')+'</div>'+
+      '<h3 class="kl-name">'+esc(name)+'</h3>'+chips+
+      '<div class="kl-price">'+prices+'</div>'+rgs+
+      klStat(klCell(rEff,j))+
+      '<div class="kl-feat"><div class="kl-fh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>특징</div>'+
+        (feats.length?feats.map(function(f){return '<div class="kl-fr">'+KL_CK+'<b>'+esc(f[0])+'</b><span>'+esc(f[1]).replace(/\n/g,'<br>')+'</span></div>'}).join(''):'<div class="kl-fr kl-none">-</div>')+'</div>'+
+    '</article>'});
+  });
+  /* 시안 순서: 국내 제품 먼저 */
+  cards.sort(function(x,y){return (y.kr?1:0)-(x.kr?1:0)});cards=cards.map(function(x){return x.h});
+  return '<div class="kl-grid kl-myo" style="--n:'+cards.length+'">'+cards.join('')+'</div>';
+}
+var KL_GPAL=[['#4caf32','#7cc94a','lx-lens-g'],['#18b4ea','#4fcdf3','lx-lens-s'],['#1569d8','#2f8df0','lx-lens-b'],['#6b45d8','#9270ee','lx-lens-v'],['#c0479a','#e070b8','lx-lens-p']];
+function klGen(s){
+  var cols=s.columns.slice(1),ir=null;
+  s.rows.forEach(function(r){if(isIdx(r[0])&&bucket(r[0])===ui.ri)ir=r});
+  return '<div class="kl-grid kl-gen" style="--n:'+cols.length+'">'+cols.map(function(col,j){
+    var P=KL_GPAL[j%KL_GPAL.length],name=String(col).split('\n')[0].trim(),lens=IMG[P[2]];
+    return '<article class="kl-gcard" style="--c:'+P[0]+';--c2:'+P[1]+'"><header class="kl-gband">'+esc(name)+'</header>'+
+      '<div class="kl-gbody"><span class="kl-glens"'+(lens?' style="background-image:url('+lens+')"':'')+' aria-hidden="true"></span><div class="kl-gpr">'+priceBlock(ir?ir[j+1]:'')+'</div></div></article>';
+  }).join('')+'</div>';
+}
+acts.klRi=function(el){var card=el.closest('.kl-card');if(!card)return;var i=+el.dataset.i;
+  [].forEach.call(card.querySelectorAll('.kl-chip'),function(b,k){b.classList.toggle('on',k===i)});
+  [].forEach.call(card.querySelectorAll('.kl-pr,.kl-rgi'),function(p){var sib=p.parentNode.children;p.hidden=[].indexOf.call(sib,p)!==i});if(typeof rgClose==='function')rgClose()};
+/* x153 끝 */
 /* ---------- 콘택트 "추천" 화면 (Ver.8, x152, 12-10 사장님 시안) ----------
    콘택트 탭의 안내 칸 "추천 제품"(한 줄에 제품 하나, 예: "오아시스 근시 · 90P")에 적힌 제품을 브랜드별 색 띠로 묶어 보여 줌.
    " · 30P"/" · 90P" = 처음에 ●로 강조할 포장 (없으면 강조 없음). 줄을 누르면 그 줄로 강조가 옮겨 감.
