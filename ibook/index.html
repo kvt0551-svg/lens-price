@@ -993,6 +993,27 @@ button.event:hover .go{color:var(--brand)}
 .tk-cmp b{color:var(--good)}
 .tk-bar .btn[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .tk-note{margin:0;font-size:13px;color:var(--faint)}
+/* 렌즈 1개 화면 (x158): 가운데, 화면 높이에 맞춰 도수 막대까지 한 화면에 (매장 PC 1600×900) */
+/* 렌즈 1개 화면 크게 (x159): 본문 폭 전체, 창 높이에 맞춤, 제목은 그림 위 */
+main:has(.tk-stage.tk-one){padding-top:16px}
+main:has(.tk-stage.tk-one)>.head{display:none}
+.tk-stage.tk-one{grid-template-columns:1fr;position:relative}
+.tk-one .tk-host{aspect-ratio:auto;height:max(420px,calc(100vh - 236px))}
+.tk-title{position:absolute;z-index:1;left:20px;top:18px;max-width:380px;padding:12px 16px;border-radius:14px;background:rgba(18,26,38,.62);color:#fff;pointer-events:none}
+.tk-title b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tk-title span{display:block;margin-top:2px;font-size:13px;line-height:1.5;opacity:.88}
+.tk-title i{font-style:normal;font-weight:800}
+.tk-hint{position:absolute;z-index:1;right:18px;top:18px;max-width:300px;padding:6px 12px;border-radius:10px;background:rgba(18,26,38,.55);color:#fff;font-size:12px;line-height:1.45;text-align:right;pointer-events:none}
+.tk-one .tk-pick button{font-size:20px;padding:8px 18px}
+.tk-one .tk-des button{font-size:17px;padding:7px 15px}
+.tk-one .tk-read{left:20px;bottom:18px;padding:10px 18px;font-size:18px}
+.tk-one .tk-read b{font-size:46px}
+.tk-one .tk-drag{right:18px;bottom:18px;font-size:14px;padding:6px 12px}
+@media (min-width:1200px){
+  .tk-one .tk-pick{left:20px;top:128px;transform:none}
+  .tk-one .tk-des{left:20px;top:190px;bottom:auto}
+}
+@media (max-width:1199px){.tk-title{max-width:none;padding:8px 14px}.tk-title b{font-size:18px}.tk-title span{display:none}}
 @media (max-width:1000px){.tk-stage{grid-template-columns:1fr}}
 
 /* Ver.5.2 변색렌즈: product cards, 3 to a row; index chips show the price and, on hover, the orderable range */
@@ -7936,23 +7957,45 @@ return {html:html};
    - 3D를 불러오지 못하면 배경 사진과 숫자만 보인다. */
 var TK=(function(){
 var IDX=[1.56,1.60,1.67,1.74],CT=1.2,ET=1.0,DIA=60;
-/* lens design: only how much the view bends towards the edge changes (factor on K); thickness and shape stay the same (사장님 결정) */
+/* lens design (x160, 12-25 사장님: 설계에 따라 옆면·두께도 바뀜 — 예전 "두께·모양은 같게" 결정을 바꿈):
+   [id, name, view bend factor on K, THIN = share of the thickness above the minimum that the design takes away, FLAT = front base-curve factor].
+   THIN/FLAT are rough values to help customers understand (어림값), not maker data: 구면 0 · 비구면 8% · 양면비구면 15%. */
 var DES=[['sph','구면',1],['asph','비구면',0.5],['dasph','양면비구면',0.2]];
+var THIN={sph:0,asph:0.08,dasph:0.15},FLAT={sph:1,asph:0.75,dasph:0.55};
 function desF(d){for(var i=0;i<DES.length;i++)if(DES[i][0]===d)return DES[i][2];return 0.5}
-var T={pw:-4,sel:[1.56,1.74],des:['asph','asph'],grid:true,cut:false};
+function desName(d){for(var i=0;i<DES.length;i++)if(DES[i][0]===d)return DES[i][1];return ''}
+function desR(d){return THIN[d]||0}
+function desFlat(d){return FLAT[d]||1}
+var T={pw:-4,sel:[1.56,1.74],des:['asph','asph'],grid:true,cut:false,two:false,one:{n:1.56,d:'asph'},inTab:false};
+/* lenses on screen as [index, design]: one lens, or the compared pair (lower index on the left) (x158) */
+function halves(){if(!T.two)return [[T.one.n,T.one.d]];var ns=T.sel.slice().sort(function(a,b){return a-b});return ns.map(function(n,j){return [n,T.des[j]]})}
+/* 1 → 2: the single lens becomes one side, the other side is the lens compared before (or 1.74 / 1.56) */
+function toTwo(){
+  var o=T.one,pr=T.sel.slice().sort(function(a,b){return a-b}).map(function(n,j){return [n,T.des[j]]}),rest=pr.filter(function(p){return p[0]!==o.n});
+  var other=rest.length?rest.sort(function(a,b){return Math.abs(b[0]-o.n)-Math.abs(a[0]-o.n)})[0]:[o.n===1.74?1.56:1.74,'asph'];
+  pr=[[o.n,o.d],other].sort(function(a,b){return a[0]-b[0]});T.sel=pr.map(function(p){return p[0]});T.des=pr.map(function(p){return p[1]});T.two=true;
+}
+/* 2 → 1: keep the lens shown before if it is still in the pair, otherwise the left one */
+function toOne(){
+  var pr=halves(),k=-1;pr.forEach(function(p,j){if(p[0]===T.one.n)k=j});if(k<0)k=0;T.one={n:pr[k][0],d:pr[k][1]};T.two=false;
+}
+function lead(){return T.two?'왼쪽·오른쪽 굴절률을 골라 같은 도수에서 두께를 비교해 보세요. 렌즈를 끌면 옆면 두께도 볼 수 있어요.':'굴절률과 도수를 골라 렌즈 두께를 확인해 보세요. 렌즈를 끌면 옆면 두께도 볼 수 있어요. 두 굴절률을 나란히 보려면 <b>비교</b>를 눌러 주세요.'}
 /* ---- calculation ---- */
 function sag(n,F,h){if(!F)return 0;var R=1000*(n-1)/Math.abs(F);if(!(h>=0)||h>R*0.8)return NaN; /* beyond 0.8R the curve is too deep for a real lens */return R-Math.sqrt(R*R-h*h)}
-function lens(n,F,h){
+function lens(n,F,h,r){
   if(!F) return {n:n,F:0,minus:false,center:2,edge:2,key:2,at:function(){return 2}};
-  var s=sag(n,F,h);if(isNaN(s))return null;
+  var k=1-(r||0),s=sag(n,F,h);if(isNaN(s))return null;s*=k; /* r: design thinning (x160) */
   var minus=F<0,c=minus?CT:ET+s;
-  return {n:n,F:F,minus:minus,center:c,edge:minus?CT+s:ET,key:minus?CT+s:ET+s,at:function(x){var q=sag(n,F,Math.abs(x));return minus?CT+q:c-q}};
+  return {n:n,F:F,minus:minus,center:c,edge:minus?CT+s:ET,key:minus?CT+s:ET+s,at:function(x){var q=sag(n,F,Math.abs(x))*k;return minus?CT+q:c-q}};
 }
 /* ---- formatting ---- */
 function mm(v){return v.toFixed(1)}
+function readTxt(L){return L?'약 <b>'+mm(L.key)+'</b> mm':'계산 범위 밖'} /* x160: "약" — design thinning is a rough value */
+/* 이/가 after a label: design names end in 면 (받침), numbers read by their last digit */
+function iga(t){var c=String(t).slice(-1);if(/[0-9]/.test(c))return '013678'.indexOf(c)>=0?'이':'가';var code=c.charCodeAt(0)-0xAC00;return code>=0&&code<11172&&code%28?'이':'가'}
 function pwTxt(v){return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'D'}
 /* front surface for the picture only: a typical base curve so the lens reads as a real meniscus */
-function frontSag(F,x){var bc=F<0?Math.max(2,6-Math.abs(F)/2):Math.min(10,6+Math.abs(F)*0.6),R=530/bc;return R-Math.sqrt(R*R-x*x)}
+function baseSag(F,x){var bc=F<0?Math.max(2,6-Math.abs(F)/2):Math.min(10,6+Math.abs(F)*0.6),R=530/bc;return R-Math.sqrt(R*R-x*x)}
 function bgSrc(){try{return JSON.parse(document.getElementById('scene-img').textContent).thickbg||''}catch(e){return ''}}
 /* ---- 3D (three.js): two views, created once and moved into the page each time the screen is drawn ---- */
 var ROT={yaw:0.85,pitch:0.12}; /* both lenses turn together (x91) */
@@ -7999,17 +8042,34 @@ function makeView(i){
   var glass=new X.MeshPhysicalMaterial({color:0xd6e3f2,metalness:0,roughness:0.06,transmission:0.82,thickness:4,ior:1.6,clearcoat:1,clearcoatRoughness:0.03,envMapIntensity:1.4,side:X.FrontSide});
   scene.add(new X.HemisphereLight(0xffffff,0x888888,1.5));var key=new X.DirectionalLight(0xffffff,3);key.position.set(-80,120,150);scene.add(key);
   var outer=new X.Group(),inner=new X.Group();inner.rotation.x=Math.PI/2;outer.add(inner);scene.add(outer);
-  var v={cv:cv,cut:false,front:null,rest:null,cap:null,key:''};
+  var v={cv:cv,cut:false,front:null,rest:null,cap:null,key:'',w:VW,h:VH,z:150};
+  /* x159: draw at the box's own size (one big lens) instead of stretching 880×550 */
+  v.size=function(w,h,z){w=Math.max(200,Math.round(w));h=Math.max(150,Math.round(h));if(w===v.w&&h===v.h&&z===v.z)return;
+    v.w=w;v.h=h;v.z=z;ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=z;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    var a=w/h;bg.scale.x=a/va;bgMat.uniforms.sc.value.set(ia>a?a/ia:1,ia>a?1:ia/a);fm.uniforms.res.value.set(w,h)};
   /* "커팅" button (x112): both lenses are cut in half and the cut face shows the thickness profile */
   var rimMat=new X.MeshBasicMaterial({color:0x1e3a5f,toneMapped:false}); /* x92: dark rim lines */
   var capMat=new X.MeshBasicMaterial({color:0x2563c9,toneMapped:false,side:X.DoubleSide});
   v.build=function(n,F,d){
     var a=Math.abs(F),kd=0.04*a*desF(d);fm.uniforms.K.value=F<0?-kd:kd;
-    v.cut=!!T.cut;var k=n+'|'+F+'|'+v.cut;if(k===v.key)return;v.key=k;
+    v.cut=!!T.cut;var base=n+'|'+F+'|'+v.cut,tr=desR(d),tf=desFlat(d);
+    if(v.anim){cancelAnimationFrame(v.anim);v.anim=0}
+    /* x160: same lens, other design → the side changes smoothly over 0.3s */
+    if(v.base===base&&v.cur&&(v.cur[0]!==tr||v.cur[1]!==tf)){
+      var r0=v.cur[0],f0=v.cur[1],t0=performance.now();
+      var step=function(now){var e=Math.min(1,(now-t0)/300);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
+        v.geo(n,F,r0+(tr-r0)*e,f0+(tf-f0)*e);v.draw();v.anim=e<1?requestAnimationFrame(step):0};
+      v.anim=requestAnimationFrame(step);v.base=base;return;
+    }
+    v.base=base;v.geo(n,F,tr,tf);
+  };
+  v.geo=function(n,F,dr,df){
+    var a=Math.abs(F),k=n+'|'+F+'|'+v.cut+'|'+dr.toFixed(4)+'|'+df.toFixed(4);if(k===v.key)return;v.key=k;v.cur=[dr,df];
+    var frontSag=function(F,x){return baseSag(F,x)*df};
     if(v.front){inner.remove(v.front);inner.remove(v.rest);v.front.geometry.dispose();v.rest.geometry.dispose()}
     if(v.cap){inner.remove(v.cap);v.cap.geometry.dispose();v.cap=null}
     (v.rims||[]).forEach(function(m){inner.remove(m);m.geometry.dispose()});v.rims=[];
-    var L=lens(n,F,DIA/2),h=DIA/2,N=60,fp=[],rp=[],j,r;if(!L)return;
+    var L=lens(n,F,DIA/2,dr),h=DIA/2,N=60,fp=[],rp=[],j,r;if(!L)return;
     for(j=0;j<=N;j++){r=h*j/N;fp.push(new X.Vector2(r,-frontSag(F,r)))}
     rp.push(new X.Vector2(h,-frontSag(F,h)));for(j=N;j>=0;j--){r=h*j/N;rp.push(new X.Vector2(r,-frontSag(F,r)-L.at(r)))}
     var seg=v.cut?80:160,phL=v.cut?Math.PI:Math.PI*2;
@@ -8031,8 +8091,8 @@ function makeView(i){
   };
   v.draw=function(){
     outer.rotation.set(ROT.pitch,ROT.yaw,0);outer.updateMatrixWorld();fm.uniforms.g.value=T.grid?1:0;
-    var pc=new X.Vector3().setFromMatrixPosition(outer.matrixWorld).project(cam),c=new X.Vector2((pc.x*.5+.5)*VW,(pc.y*.5+.5)*VH);
-    var top=new X.Vector3(0,DIA/2,0).project(cam);fm.uniforms.c.value.copy(c);fm.uniforms.R.value=Math.abs((top.y*.5+.5)*VH-c.y);
+    var pc=new X.Vector3().setFromMatrixPosition(outer.matrixWorld).project(cam),c=new X.Vector2((pc.x*.5+.5)*v.w,(pc.y*.5+.5)*v.h);
+    var top=new X.Vector3(0,DIA/2,0).project(cam);fm.uniforms.c.value.copy(c);fm.uniforms.R.value=Math.abs((top.y*.5+.5)*v.h-c.y);
     ren.render(scene,cam);
   };
   /* drag to turn the lens any way (360°) */
@@ -8050,11 +8110,12 @@ function draw3d(){
     var go=function(){
       try{
         if(!V3) V3=[makeView(0),makeView(1)];
-        var ns=T.sel.slice().sort(function(a,b){return a-b});
+        var hs=halves();
         [].forEach.call(app.querySelectorAll('.tk-half'),function(box,i){
-          var host=box.querySelector('.tk-host'),v=V3[i];if(!host)return;
+          var host=box.querySelector('.tk-host'),v=V3[i];if(!host||!hs[i])return;
           if(v.cv.parentNode!==host){host.innerHTML='';host.appendChild(v.cv)}
-          v.build(ns[i],T.pw,T.des[i]);v.draw();
+          if(T.two)v.size(VW,VH,150);else v.size(host.clientWidth,host.clientHeight,142);
+          v.build(hs[i][0],T.pw,hs[i][1]);v.draw();
         });
       }catch(e){withThree.fail=true}
     };
@@ -8063,43 +8124,51 @@ function draw3d(){
   });
 }
 /* ---- page ---- */
-function halfHtml(i,n,L){
+function halfHtml(i,n,L,d){
+  var nm=T.two?(i?'오른쪽':'왼쪽')+' 렌즈':'렌즈';
   return '<div class="tk-half"><div class="tk-host"></div>'+
-    '<div class="tk-pick" role="group" aria-label="'+(i?'오른쪽':'왼쪽')+' 렌즈 굴절률">'+IDX.map(function(x){return '<button type="button" data-tk="pick" data-side="'+i+'" data-v="'+x+'" aria-pressed="'+(x===n)+'">'+x.toFixed(2)+'</button>'}).join('')+'</div>'+
-    '<div class="tk-pick tk-des" role="group" aria-label="'+(i?'오른쪽':'왼쪽')+' 렌즈 설계">'+DES.map(function(x){return '<button type="button" data-tk="des" data-side="'+i+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===T.des[i])+'">'+x[1]+'</button>'}).join('')+'</div>'+
-    '<div class="tk-read">'+(L?'<b>'+mm(L.key)+'</b> mm':'계산 범위 밖')+'</div><span class="tk-drag">'+(T.cut?'단면 · ':'')+'끌어서 돌려 보세요</span></div>';
+    '<div class="tk-pick" role="group" aria-label="'+nm+' 굴절률">'+IDX.map(function(x){return '<button type="button" data-tk="pick" data-side="'+i+'" data-v="'+x+'" aria-pressed="'+(x===n)+'">'+x.toFixed(2)+'</button>'}).join('')+'</div>'+
+    '<div class="tk-pick tk-des" role="group" aria-label="'+nm+' 설계">'+DES.map(function(x){return '<button type="button" data-tk="des" data-side="'+i+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===d)+'">'+x[1]+'</button>'}).join('')+'</div>'+
+    '<div class="tk-read">'+readTxt(L)+'</div><span class="tk-drag">'+(T.cut?'단면 · ':'')+'끌어서 돌려 보세요</span></div>';
 }
-function cmpHtml(ns,Ls){
-  var cmp='';
-  if(Ls[0]&&Ls[1]&&ns[0]!==ns[1]){var d=Ls[0].key-Ls[1].key,p=Math.round(d/Ls[0].key*100);cmp=ns[1].toFixed(2)+'가 '+ns[0].toFixed(2)+'보다 <b>'+mm(d)+'mm ('+p+'%)</b> 얇아요'}
-  else if(ns[0]===ns[1]) cmp='같은 굴절률을 골랐어요';
-  return cmp;
+function cmpHtml(hs,Ls){
+  var a=hs[0],b=hs[1];if(!a||!b||!Ls[0]||!Ls[1])return '';
+  if(a[0]===b[0]&&a[1]===b[1])return '같은 렌즈를 골랐어요';
+  var lab=function(p){var ni=p[0].toFixed(2),dn=desName(p[1]);return a[0]===b[0]?dn:a[1]===b[1]?ni:ni+' '+dn};
+  var ta=Math.round(Ls[0].key*10)/10,tb=Math.round(Ls[1].key*10)/10; /* the numbers on screen (x160) */
+  if(ta===tb)return '두 렌즈 두께가 거의 같아요';
+  var thin=ta<tb?0:1,th=[ta,tb],d=Math.abs(ta-tb),p=Math.round(d/th[1-thin]*100),tl=lab(hs[thin]);
+  return tl+iga(tl)+' '+lab(hs[1-thin])+'보다 <b>약 '+d.toFixed(1)+'mm ('+p+'%)</b> 얇아요';
 }
 function res(){
-  var ns=T.sel.slice().sort(function(a,b){return a-b}),Ls=ns.map(function(n){return lens(n,T.pw,DIA/2)}),cmp=cmpHtml(ns,Ls);
-  return '<div class="tk-stage">'+halfHtml(0,ns[0],Ls[0])+halfHtml(1,ns[1],Ls[1])+'</div>'+
+  var hs=halves(),Ls=hs.map(function(p){return lens(p[0],T.pw,DIA/2,desR(p[1]))}),cmp=T.two?cmpHtml(hs,Ls):'';
+  return '<div class="tk-stage'+(T.two?'':' tk-one')+'">'+(T.two?'':'<div class="tk-title"><b>렌즈 두께 비교</b><span>굴절률과 도수를 골라 두께를 확인하고, 렌즈를 끌어 옆면도 보세요. 두 굴절률은 <i>비교</i>로 나란히 볼 수 있어요.</span></div><div class="tk-hint">두께는 근사 계산 · 설계별 차이는 이해를 돕기 위한 어림값이고 제품마다 달라요</div>')+hs.map(function(p,i){return halfHtml(i,p[0],Ls[i],p[1])}).join('')+'</div>'+
     '<div class="tk-bar"><label for="tk-sph">Sph</label><input id="tk-sph" type="range" min="-10" max="6" step="0.25" value="'+T.pw+'"><output id="tk-pw">'+pwTxt(T.pw)+'</output>'+
-    '<span class="tk-cmp">'+cmp+'</span><button type="button" class="btn" data-tk="grid" aria-pressed="'+T.grid+'">격자</button><button type="button" class="btn" data-tk="cut" aria-pressed="'+T.cut+'">커팅</button></div>';
+    '<span class="tk-cmp">'+cmp+'</span><button type="button" class="btn" data-tk="grid" aria-pressed="'+T.grid+'">격자</button><button type="button" class="btn" data-tk="cut" aria-pressed="'+T.cut+'">커팅</button><button type="button" class="btn" data-tk="two" aria-pressed="'+T.two+'">비교</button></div>';
 }
 function html(){
+  if(!T.inTab){T.inTab=true;if(T.two)toOne()}
   setTimeout(draw3d,0); /* hosts exist once render() has placed this HTML */
-  return '<div class="head"><div class="head-txt"><h1>렌즈 두께 비교</h1><p>왼쪽·오른쪽 굴절률을 골라 같은 도수에서 두께를 비교해 보세요. 렌즈를 끌면 옆면 두께도 볼 수 있어요.</p></div></div>'+
+  return '<div class="head"><div class="head-txt"><h1>렌즈 두께 비교</h1><p id="tk-lead">'+lead()+'</p></div></div>'+
     '<div class="tk" id="tk">'+res()+'</div>'+
-    '<p class="tk-note">근사 계산이에요 (렌즈 지름 60mm, 근시 중심 두께 1.2mm · 원시 가장자리 두께 1.0mm 기준). 렌즈 모양은 계산한 두께를 실제 비율로, 렌즈 너머 풍경과 격자는 느낌으로 보여 줘요. 실제 두께는 제품 설계와 안경테, 가공에 따라 달라요.</p>'+footHtml();
+    '<p class="tk-note">근사 계산이에요 (렌즈 지름 60mm, 근시 중심 두께 1.2mm · 원시 가장자리 두께 1.0mm 기준, 구면 공식). 설계별 두께 차이는 이해를 돕기 위한 어림값이고 제품마다 달라요. 렌즈 모양은 계산한 두께를 실제 비율로, 렌즈 너머 풍경과 격자는 느낌으로 보여 줘요. 실제 두께는 제품 설계와 안경테, 가공에 따라 달라요.</p>'+footHtml();
 }
 /* repaint only the numbers so the slider keeps focus while dragging */
 function paintNums(){
-  var ns=T.sel.slice().sort(function(a,b){return a-b});
-  [].forEach.call(app.querySelectorAll('.tk-half'),function(box,i){var L=lens(ns[i],T.pw,DIA/2);box.querySelector('.tk-read').innerHTML=L?'<b>'+mm(L.key)+'</b> mm':'계산 범위 밖'});
+  var hs=halves(),Ls=hs.map(function(p){return lens(p[0],T.pw,DIA/2,desR(p[1]))});
+  [].forEach.call(app.querySelectorAll('.tk-half'),function(box,i){if(!hs[i])return;box.querySelector('.tk-read').innerHTML=readTxt(Ls[i])});
   var o=document.getElementById('tk-pw');if(o)o.textContent=pwTxt(T.pw);
-  var c=app.querySelector('.tk-cmp');if(c)c.innerHTML=cmpHtml(ns,ns.map(function(n){return lens(n,T.pw,DIA/2)}));
+  var c=app.querySelector('.tk-cmp');if(c)c.innerHTML=T.two?cmpHtml(hs,Ls):'';
   draw3d();
 }
-function refresh(){var w=document.getElementById('tk');if(w)w.innerHTML=res();draw3d()}
+function refresh(){var w=document.getElementById('tk');if(w)w.innerHTML=res();var p=document.getElementById('tk-lead');if(p)p.innerHTML=lead();draw3d()}
 app.addEventListener('click',function(e){
   var b=e.target.closest('[data-tk]');if(!b||!b.closest('#tk'))return;
   var k=b.dataset.tk;
-  if(k==='pick'){
+  if(k==='two'){if(T.two)toOne();else toTwo()}
+  else if(!T.two&&k==='pick'){T.one.n=parseFloat(b.dataset.v)}
+  else if(!T.two&&k==='des'){T.one.d=b.dataset.v}
+  else if(k==='pick'){
     var ns=T.sel.slice().sort(function(a,b){return a-b}),pr=ns.map(function(n,j){return [n,T.des[j]]});pr[+b.dataset.side][0]=parseFloat(b.dataset.v);
     pr.sort(function(a,b){return a[0]-b[0]}); /* lower index always on the left; each lens keeps its design when the sides swap */
     T.sel=pr.map(function(p){return p[0]});T.des=pr.map(function(p){return p[1]});
@@ -8109,7 +8178,8 @@ app.addEventListener('click',function(e){
   refresh();
 });
 app.addEventListener('input',function(e){if(e.target.id!=='tk-sph')return;T.pw=parseFloat(e.target.value);paintNums()});
-return {html:html,_calc:{sag:sag,lens:lens}};
+window.addEventListener('resize',function(){if(!T.two&&app.querySelector('.tk-stage.tk-one'))draw3d()});
+return {html:html,mark:function(tab){if(tab!=='thick')T.inTab=false},_calc:{sag:sag,lens:lens}};
 })();
 /* ---------- 상담 > 코팅 비교 체험 (#coating, Ver.7, x115) ----------
    From the owner's file "안경렌즈_3D_코팅_시뮬레이터(보고서).html" (V51): water drops / scratches / blue light compared on one lens drawn on a canvas.
@@ -8501,6 +8571,7 @@ function topHtml(){
 function mainHtml(){
   if(!ui.edit&&isHub(ui.tab)) return draftBanner()+hubView(ui.tab);
   if(ui.tab==='myopia') return MP.html();
+  TK.mark(ui.tab);
   if(ui.tab==='thick') return TK.html();
   if(ui.tab==='bluelight') return VX.blue();
   if(ui.tab==='coating') return CX.html();
