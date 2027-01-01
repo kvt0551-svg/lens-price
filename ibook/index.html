@@ -2310,6 +2310,68 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 .tc-ev{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:12px;font-size:15px}
 @media (max-width:900px){.tc-two,.tc-bl3{grid-template-columns:1fr}.tc-gd,.tc-gd.tc-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.tc-lad{grid-template-columns:92px repeat(4,minmax(0,1fr))}.tc-lad .tc-lens{width:min(76px,100%)}}
 /* /x169 */
+/*GL>*/
+/* x179 단초점 한눈에 가격표 */
+.gl-btn{margin-left:auto;padding:11px 20px;border:1.5px solid var(--brand);border-radius:12px;background:var(--surface);color:var(--brand);font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
+.gl-btn:hover{background:var(--brand-soft)}
+.gl{display:grid;gap:8px}
+.gl .g0{--g:#3F6FD8;--gh:#5A87EA}.gl .g1{--g:#6D4BD8;--gh:#8365E4}.gl .g2{--g:#0C8A70;--gh:#1A9F83}.gl .g3{--g:#A86C00;--gh:#BF7E0C}
+.gl-bh.g0{--g:#3F6FD8}.gl-bh.g1{--g:#6D4BD8}.gl-bh.g2{--g:#0C8A70}.gl-bh.g3{--g:#A86C00}
+.gl-cap{display:flex;padding-left:10px;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:20px}
+.gl-cap b,.gl-cap em{font-weight:900;font-style:italic}.gl-cap em{color:#1f7fd0}
+.gl-cap span{margin-left:auto;font-size:13px;color:var(--muted)}
+.gl-scroll{overflow-x:auto}
+.gl-t{width:100%;min-width:1240px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.gl-t tr>:first-child{width:112px}
+.gl-t th,.gl-t td{padding:3px;text-align:center}
+.gl-gr th{background:var(--g);color:#fff;font-size:13px;font-weight:800;border-left:1px solid rgba(255,255,255,.4)}
+.gl-gr th:nth-child(2){border-top-left-radius:14px}.gl-gr th:last-child{border-top-right-radius:14px}
+.gl-h{background:var(--gh);border-left:1px solid rgba(255,255,255,.4)}
+.gl-h button{display:block;width:100%;min-height:46px;padding:0 2px;border:0;background:none;color:#fff;font-size:13.5px;font-weight:800;line-height:1.2;white-space:normal;word-break:keep-all;cursor:pointer;text-decoration:underline dotted rgba(255,255,255,.75);text-underline-offset:4px}
+.gl-h button:hover{text-decoration-style:solid}
+.gl-h button small{display:block;margin-top:2px;color:#fff;font-size:11px;font-weight:700}
+.gl-t tbody th{padding-right:12px;text-align:right;font-size:14px;white-space:nowrap}
+.gl-t tbody th b{margin-right:7px;font-size:16px;font-weight:800}.gl-t tbody th span{font-weight:700;color:var(--muted)}
+.gl-t tbody td{height:40px;background:var(--surface);border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gl-t tbody tr:nth-child(odd) td{background:var(--soft)}
+.gl-t tbody tr:hover td{background:var(--brand-soft)}
+.gl-t tbody tr.gl-two td{border-top:2px solid var(--brand)}
+.gl-t td div+div{margin-top:3px}
+.gl-t td b{display:block;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap}
+.gl-t td s{display:block;font-size:11.5px;line-height:1.2;color:var(--muted);white-space:nowrap}
+.gl-t td small{display:block;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:-.03em;color:var(--muted);white-space:nowrap}
+.gl b.sale{color:var(--sale)}.gl-t td.x{color:var(--faint)}
+.gl-t tbody tr:last-child td:nth-child(2){border-bottom-left-radius:14px}.gl-t tbody tr:last-child td:last-child{border-bottom-right-radius:14px}
+.gl-tip{display:flex;padding-left:10px;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:13px;color:var(--muted)}
+.gl-pop{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(18,26,38,.45)}
+.gl-box{display:grid;grid-template-rows:auto minmax(0,1fr);width:min(640px,100%);max-height:88vh;overflow:hidden;border-radius:18px;background:var(--surface);box-shadow:0 20px 50px rgba(18,26,38,.35)}
+.gl-bh{display:flex;align-items:center;gap:10px;padding:14px 16px 14px 20px;background:var(--g);color:#fff}
+.gl-bh b{font-size:20px;font-weight:800}.gl-bh span{font-size:13px;font-weight:700}
+.gl-bh i{margin-left:auto;font-size:12px;font-style:normal;font-weight:600;opacity:.9}
+.gl-its{display:grid;align-content:start;gap:10px;padding:14px 16px 16px;overflow:auto}
+.gl-it{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.gl-ih{display:flex;align-items:center;gap:10px}
+.gl-ih i{padding:2px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:13px;font-style:normal;font-weight:800}
+.gl-ih>b{font-size:16px;font-weight:800}
+.gl-ih em{margin-left:auto;font-style:normal;white-space:nowrap}.gl-ih em b{font-size:18px;font-weight:900;color:var(--brand)}.gl-ih em b.sale{color:var(--sale)}.gl-ih em s{margin-right:6px;font-size:13px;color:var(--muted)}
+.gl-it dl{display:grid;gap:4px;margin:0;font-size:14px}.gl-it dl div{display:grid;grid-template-columns:72px 1fr;gap:8px}
+.gl-it dt{font-weight:700;color:var(--muted)}.gl-it dd{margin:0}
+.gl-it summary{font-size:13px;font-weight:800;color:var(--brand);cursor:pointer}
+.gl-rg{display:grid;gap:8px;max-width:340px;padding-top:8px}
+.gl-pop{cursor:pointer}.gl-pop>*{cursor:auto;outline:0}
+.gl-wbox{width:min(1520px,100%);max-height:calc(100vh - 60px);overflow:auto;padding:20px 18px 18px 10px;border-radius:20px;background:var(--surface);box-shadow:0 20px 60px rgba(18,26,38,.4)}
+.gl-win+.gl-pop{z-index:71}
+.gl-sale{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;gap:0 3px;width:100%;height:36px;padding:0;border:0;background:none;color:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.gl-sale .was{grid-column:1/-1;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap}
+.gl-sale i{font-style:normal;font-weight:800;white-space:nowrap}
+.gl-sale .hint{grid-column:1/-1;justify-self:center;padding:1px 5px;border-radius:999px;background:var(--sale-soft);color:#C22F1D;font-size:10px;letter-spacing:-.07em;line-height:1.3}
+.gl-sale u{text-decoration:none}.gl-sale.open u,.gl-sale .now,.gl-sale .off,.gl-sale.open .hint{display:none}
+.gl-sale.open .was{grid-column:auto;font-size:11px;font-weight:600;letter-spacing:-.03em;color:var(--muted);text-decoration:line-through}
+.gl-sale.open .off{display:block;padding:0 3px;border-radius:999px;background:#C22F1D;color:#fff;font-size:9.5px;line-height:1.4}
+.gl-sale.open .now{display:block;grid-column:1/-1;color:var(--sale);animation:glPop .3s ease-out}
+@keyframes glPop{from{transform:scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gl-sale.open .now{animation:none}}
+/*<GL*/
 </style>
 <div id="app"></div>
 <script type="application/json" id="page-data">{
@@ -7720,6 +7782,92 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&PZ)pzClose()});
 app.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('cmp-layer')){cmpReset();render()}});
+/*GL>*/
+/* ---------- 단초점 "한눈에 가격표" (x179, 사장님 2027-01-01: 경산 CT북처럼, 바꾸지 말고 버튼 하나 따로) ----------
+   새 자료 없이 단초점 1.56~1.74 라인업 표와 기능성렌즈 표의 가격을 바로 읽어 표 하나로 보여 줌. "한눈에 가격표"는 창으로 뜸.
+   정상가가 먼저 보이고 누르면 그 제품의 모든 굴절률이 할인가로 (경산 CT북과 같음), 제품 이름을 누르면 특징 창. 닫기 버튼 없이 창 바깥을 누르면 닫힘. */
+var GL=(function(){
+  var KEY='한눈에 가격표',DATA=[],WIN=null,POP=null,BACK=null;
+  var G=['기본 · 표준 렌즈','프리미엄 렌즈','피로감소형 기능성렌즈','개인맞춤 렌즈'];
+  /* 일반 렌즈를 묶는 열. 여기 없는 새 제품은 제 이름으로 프리미엄 쪽에 열이 생김 */
+  var COLS=[['실속 렌즈',/MK 블루라이트|스마트 블루|옵톡스/],['수입 블루라이트',/K BLUE|펜탁스/],['양면비구면',/^K 양면비구면|퍼펙트 클리어|MAXI-V/]];
+  var SUB={'수입 블루라이트':'호야 · 펜탁스','자이스 클리어뷰':'젠틀몬스터 전용','MYOPSEE NL':'고도근시용'};
+  var DZ=['구면','비구면','양면비구면'];
+  function dz(d){return /양면|bi-?aspheric/i.test(d)?2:/aspheric|비구면/i.test(d)?1:/sphere|구면/i.test(d)?0:1}
+  function price(v){var l=String(v||'').split('\n')[0].trim(),m=l.match(PRICE_RE);if(m)return {was:num(m[2]),now:num(m[3])};var n=num(l);return n?{now:n}:null}
+  function collect(c){
+    var out=[],by={};
+    function add(name,grp,it){var k=grp+'|'+name;if(!by[k]){by[k]={name:name,grp:grp,sub:SUB[name]||'',items:[]};out.push(by[k])}by[k].items.push(it);return by[k]}
+    COLS.forEach(function(x){by['0|'+x[0]]={name:x[0],grp:0,sub:SUB[x[0]]||'',items:[]};out.push(by['0|'+x[0]])});
+    c.sections.forEach(function(t){
+      var m=/^(1\.\d+)\s/.exec(t.title||'');if(t.type!=='table'||!t.lineup||!m)return;
+      var custom=/개인맞춤/.test(t.title),cs=t.columns.map(function(x){return String(x).trim()});
+      t.rows.forEach(function(r){
+        function v(n){var i=cs.indexOf(n);return i<0||r[i]==null?'':String(r[i]).trim()}
+        var name=v('상품명'),p=price(v('가격'));if(!name||!p)return;
+        var bl=v('블루라이트 차단'),it={idx:m[1],dz:dz(v('설계')),name:name,p:p,rg:v('도수 범위'),kv:[['설계',v('설계')],['코팅',[v('코팅 종류'),v('코팅')].filter(Boolean).join(' · ')],['블루라이트',[v('블루라이트 종류'),bl==='-'?'':bl].filter(Boolean).join(' · ')],['특징',v('특징')]]};
+        if(custom)return add(name,3,it);
+        var h=COLS.filter(function(x){return x[1].test(name)})[0];
+        add(h?h[0]:name,h?0:1,it);
+      });
+    });
+    var fc=catById('functional'),t=fc&&fc.sections.filter(function(x){return x.type==='table'&&x.columns&&x.columns[0]==='굴절률'})[0];
+    if(t)t.columns.forEach(function(col,j){
+      if(!j)return;
+      var hd=String(col).split('\n'),nm=hd[0].trim();
+      function g(n){var r=t.rows.filter(function(r){return String(r[0]).trim()===n})[0];return r?String(r[j]||'').trim():''}
+      t.rows.forEach(function(r){
+        var k=String(r[0]).trim();if(!/^1\.\d+$/.test(k))return;var p=price(r[j]);if(!p)return;
+        var b=bucket(k),idx=b==='1.5'?'1.56':b==='1.6'?'1.60':b;
+        add(nm,2,{idx:idx,lab:/^1\.50?$/.test(k)?'1.50':'',dz:1,name:nm,p:p,rg:g('도수 '+k),kv:[['설계',g('설계')],['가입도',g('가입도')],['특징',g('카드 특징')]]}).sub=(hd[1]||'').trim();
+      });
+    });
+    out=out.filter(function(F){return F.items.length});
+    /* 다비젠은 기능성 표와 개인맞춤 표에 같은 값으로 두 번 있음: 금액이 모두 같을 때만 한 열로 */
+    var fd=out.filter(function(F){return F.grp===2&&F.name==='다비젠'})[0];
+    if(fd)out=out.filter(function(F){return !(F.grp===3&&F.name==='Davi Zen'&&F.items.every(function(a){return fd.items.some(function(b){return b.idx===a.idx&&b.p.now===a.p.now})}))});
+    return out.sort(function(a,b){return a.grp-b.grp});
+  }
+  function pr(p){return (p.was?'<s>'+won(p.was)+'원</s>':'')+'<b'+(p.was?' class="sale"':'')+'>'+won(p.now)+'원</b>'}
+  function cell(p){if(!p.was)return '<b>'+won(p.now)+'원</b>';var pct=Math.round((1-p.now/p.was)*100);
+    return '<button type="button" class="gl-sale" aria-pressed="false"><span class="was">'+won(p.was)+'<u>원</u></span><i class="off">↓'+pct+'%</i><b class="now">'+won(p.now)+'원</b><i class="hint">눌러서 할인가 보기</i></button>'}
+  function has(c){return c.id==='single'&&!ui.edit&&c.sections.some(function(t){return t.type==='table'&&t.lineup})}
+  function view(c){
+    var F=DATA=collect(c),rows={},rk=[],gs=[];
+    F.forEach(function(f){var l=gs[gs.length-1];if(l&&l.g===f.grp)l.n++;else gs.push({g:f.grp,n:1});f.items.forEach(function(it){var k=it.dz+'|'+it.idx;if(!rows[k]){rows[k]=it;rk.push(k)}})});
+    rk.sort(function(a,b){a=rows[a];b=rows[b];return (a.dz===2)-(b.dz===2)||a.idx-b.idx||a.dz-b.dz});
+    var as=c.sections.filter(function(x){return x.type==='notes'&&/난시 추가/.test(x.title||'')})[0];
+    return '<section class="gl"><div class="gl-cap"><b>단초점렌즈</b> <em>한눈에 가격 비교</em><span>제품 이름을 누르면 특징과 도수 범위가 나와요 · 창 바깥을 누르면 닫혀요</span></div><div class="gl-scroll"><table class="gl-t"><thead><tr class="gl-gr"><td></td>'+
+      gs.map(function(g){return '<th scope="colgroup" colspan="'+g.n+'" class="g'+g.g+'">'+G[g.g]+'</th>'}).join('')+'</tr><tr><td></td>'+
+      F.map(function(f,i){return '<th scope="col" class="gl-h g'+f.grp+'"><button type="button" data-gl="'+i+'">'+esc(f.name).replace('수입 블루라이트','수입<br>블루라이트').replace('디지털 인디비주얼','디지털<br>인디비주얼')+(f.sub?'<small>'+esc(f.sub)+'</small>':'')+'</button></th>'}).join('')+'</tr></thead><tbody>'+
+      rk.map(function(k,i){var R=rows[k];return '<tr'+(R.dz===2&&rows[rk[i-1]]&&rows[rk[i-1]].dz!==2?' class="gl-two"':'')+'><th scope="row"><b>'+esc(R.idx)+'</b><span>'+DZ[R.dz]+'</span></th>'+F.map(function(f){
+        var its=f.items.filter(function(x){return x.idx===R.idx&&x.dz===R.dz});
+        return its.length?'<td>'+its.map(function(x){var n=x.lab||(x.name===f.name?'':x.name);return '<div>'+cell(x.p)+(n?'<small>'+esc(n)+'</small>':'')+'</div>'}).join('')+'</td>':'<td class="x">-</td>'}).join('')+'</tr>'}).join('')+
+      '</tbody></table></div><p class="gl-tip">가격은 양쪽(한 벌) · 일반 난시 기준이에요.'+(as?String(as.text||'').split('\n').filter(Boolean).map(function(l){return '<span>'+esc(l)+'</span>'}).join(''):'')+'</p></section>';
+  }
+  function layer(cls,label,html){var el=document.createElement('div');el.className='gl-pop '+cls;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',label);el.innerHTML=html;document.body.appendChild(el);el.firstChild.tabIndex=-1;el.firstChild.focus();return el}
+  function close(){if(POP){POP.remove();POP=null;if(WIN)WIN.firstChild.focus()}else if(WIN){WIN.remove();WIN=null;if(BACK&&document.contains(BACK))BACK.focus()}}
+  function show(b){if(WIN)return;BACK=b;WIN=layer('gl-win',KEY,'<div class="gl-wbox">'+view(catById('single'))+'</div>')}
+  function open(i){
+    var f=DATA[i];if(!f||POP)return;
+    POP=layer('',f.name,'<div class="gl-box"><div class="gl-bh g'+f.grp+'"><b>'+esc(f.name)+'</b>'+(f.sub?'<span>'+esc(f.sub)+'</span>':'')+'<i>창 바깥을 누르면 닫혀요</i></div><div class="gl-its">'+f.items.map(function(it){
+      var rg=rgHtml(it.rg);
+      return '<section class="gl-it"><div class="gl-ih"><i>'+esc(it.lab||it.idx)+'</i><b>'+esc(it.name)+'</b><em>'+pr(it.p)+'</em></div><dl>'+it.kv.filter(function(p){return p[1]&&p[1]!=='-'}).map(function(p){return '<div><dt>'+p[0]+'</dt><dd>'+esc(p[1]).replace(/\n/g,'<br>')+'</dd></div>'}).join('')+'</dl>'+(rg?'<details><summary>도수 범위 보기</summary><div class="gl-rg">'+rg+'</div></details>':'')+'</section>'}).join('')+'</div></div>');
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    if(e.target===POP||e.target===WIN){close();return}
+    var b=e.target.closest('.gl-btn');if(b){show(b);return}
+    b=e.target.closest('[data-gl]');if(b){open(+b.getAttribute('data-gl'));return}
+    b=e.target.closest('.gl-sale');if(!b)return;
+    var on=!b.classList.contains('open'),ci=b.closest('td').cellIndex;
+    b.closest('tbody').querySelectorAll('tr').forEach(function(tr){tr.cells[ci].querySelectorAll('.gl-sale').forEach(function(x){x.classList.toggle('open',on);x.setAttribute('aria-pressed',on)})});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  function btn(){return '<button type="button" class="gl-btn" aria-haspopup="dialog">'+KEY+'</button>'}
+  return {has:has,btn:btn};
+})();
+/*<GL*/
 function catView(c){
   if(c.id==='contact') return contactView(c);
   if(c.id==='menu') return menuView(c);
@@ -7733,7 +7881,7 @@ function catView(c){
   var ctrls='';
   /* refractive-index views (1.56, 1.60 ...) and picture/explanation views are two button groups */
   var vIdx=vs.filter(function(v){return /^1\.\d/.test(v.key)}),vOth=vs.filter(function(v){return !/^1\.\d/.test(v.key)}),vItem=function(v){return {id:v.key,label:v.key}};
-  var viewSeg=vs.length>1?(vIdx.length&&vOth.length?'<div class="views-split">'+seg('view',vIdx.map(vItem),cur)+'<span class="views-sep">더 알아보기</span>'+seg('view',vOth.map(vItem),cur)+'</div>':seg('view',vs.map(vItem),cur)):'',wide=vs.map(function(v){return v.key}).join('').length>34;
+  var viewSeg=vs.length>1?(vIdx.length&&vOth.length?'<div class="views-split">'+seg('view',vIdx.map(vItem),cur)+'<span class="views-sep">더 알아보기</span>'+seg('view',vOth.map(vItem),cur)+(GL.has(c)?GL.btn():'')+'</div>':seg('view',vs.map(vItem),cur)):'',wide=vs.map(function(v){return v.key}).join('').length>34;
   if(viewSeg&&!wide) ctrls+='<div class="ctrl">'+viewSeg+'</div>';
   if(c.id==='single'&&shown.some(function(s){return s.type==='table'&&/일반/.test(s.title||'')})) ctrls+='<div class="ctrl"><span class="ctrl-label">난시</span>'+seg('astig',[{id:'0',label:'일반'},{id:'1',label:'고난시'}],ui.astig==='2'?'0':(ui.astig||'0'))+'</div>';
   if(cardTabs.length&&!cardTabs.every(riAll)){
