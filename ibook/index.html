@@ -2508,6 +2508,32 @@ div.fc-pr .fc-hint,.fc-card.open .fc-hint{visibility:hidden}
 .fc .fc-rg .rg-chip{align-self:center;padding:4px min(8px,0.532cqi);font-size:min(13px,0.864cqi)}
 @media (prefers-reduced-motion:reduce){.fc-card.open .sale{animation:none}}
 /* x192 css 끝 */
+/* x193 돋보기·사무용 */
+.of-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto;gap:0 min(12px,0.797cqi)}
+.of .of-h{margin:0 0 min(8px,0.532cqi);padding:0 2px min(6px,0.399cqi);border-bottom:3px solid #4f8a5b;font-size:min(20px,1.329cqi);font-weight:800;letter-spacing:-.02em;color:#141b27}
+.of .of-h2{border-color:var(--brand)}
+.of .of-h small{margin-left:min(6px,0.399cqi);font-size:min(13px,0.864cqi);font-weight:600;letter-spacing:0;color:var(--muted)}
+.fc.of .fc-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;align-content:start;padding:min(13px,0.864cqi) min(13px,0.864cqi) min(13px,0.864cqi)}
+.fc.of .fc-card .name{font-size:min(18px,1.196cqi);white-space:nowrap}
+.of .fc-pr{justify-content:flex-start;height:100%}
+.of .fc-r{height:min(50px,3.322cqi);flex:none}
+.of .fc-k{font-size:min(17px,1.13cqi)}
+.of .fc-v .one,.of .fc-v .sale{font-size:min(22px,1.462cqi)}
+.of .fc-v .was{font-size:min(22px,1.462cqi)}
+.of .fc-card.open .fc-v{display:grid;grid-template-columns:auto auto;gap:0 min(5px,0.332cqi)}
+.of .fc-card.open .was{font-size:min(14px,0.93cqi);line-height:1.3}
+.of .fc-card.open .off{justify-self:end}
+.of .fc-card.open .sale{grid-column:1/-1;text-align:right;line-height:1.15}
+.of .fc-hint{margin:auto auto min(8px,0.532cqi)}
+.of div.fc-pr::after{content:"";height:min(40px,2.658cqi);flex:none}
+.of-kv{margin:0;padding:min(10px,0.664cqi) 0;border-top:1px dashed var(--line);font-size:min(15px,0.997cqi);line-height:1.5}
+.of-kv dt{margin-bottom:3px;font-size:min(13px,0.864cqi);font-weight:700;color:var(--muted)}
+.of-kv dd{margin:0;color:#1b2433}
+.of .of-rg{display:grid;gap:min(6px,0.399cqi);align-content:start;padding-top:min(10px,0.664cqi);border-top:1px dashed var(--line)}
+.of .of-rg>div{display:flex;flex-wrap:wrap;gap:min(5px,0.332cqi)}
+.fc .of-rg .lx-rgl{margin:0;font-size:min(13px,0.864cqi);color:var(--muted)}
+.fc .of-rg .rg-chip{padding:min(5px,0.332cqi) min(10px,0.664cqi);font-size:min(14px,0.93cqi)}
+/* x193 css 끝 */
 </style>
 <div id="app"></div>
 <script type="application/json" id="page-data">{
@@ -3410,7 +3436,7 @@ div.fc-pr .fc-hint,.fc-card.open .fc-hint{visibility:hidden}
      "title": "사무용 안경",
      "columns": [
       "굴절률",
-      "에실로 홈피스\n기본형",
+      "다비젠\n기본형",
       "BLUV PLUS\n중급형",
       "이머시아\n고급형",
       "오피스 인디비주얼\n프리미엄"
@@ -3418,64 +3444,64 @@ div.fc-pr .fc-hint,.fc-card.open .fc-hint{visibility:hidden}
      "rows": [
       [
        "1.5",
-       "150,000→89,000",
+       "89000",
        "180,000→126,000",
        "280,000→195,000",
-       "480,000→384,000"
+       "530,000→384,000"
       ],
       [
        "1.6",
-       "200,000→129,000",
+       "139000",
        "250,000→175,000",
        "330,000→235,000",
-       "590,000→472,000"
+       "640,000→472,000"
       ],
       [
        "1.67",
-       "-",
+       "229000",
        "350,000→245,000",
        "380,000→265,000",
-       "700,000→560,000"
+       "750,000→560,000"
       ],
       [
        "도수 1.5",
-       "S -5.00~+5.00 C -2.00\n에실로 홈피스 주문 가능 도수 (1.50/1.56)",
+       "RX S -8.00~+6.00 C -6.00\n다비젠 RX 기준 (다비치 자료)",
        "RX S -8.00~+5.00 C -6.00\n니콘 카탈로그 BLUV PLUS 1.56",
        "RX S -10.00~+6.00 C -6.00\n바리락스 이머시아 (가입도 0.75~3.50) 1.50",
        "RX S -7.00~+5.00 C 0\nRX S -6.50~+5.00 C -0.50\nRX S -6.00~+5.00 C -1.00\nRX S -5.50~+5.00 C -1.50\nRX S -5.00~+5.00 C -2.00\nRX S -4.50~+5.00 C -2.50\nRX S -4.00~+5.00 C -3.00\nRX S -3.50~+5.00 C -3.50\nRX S -3.00~+5.00 C -4.00\n근시+난시 합 -7.00~+5.00, 난시 -4.00까지 (자이스 오피스 생산 범위)"
       ],
       [
        "도수 1.6",
-       "S -6.00~+6.00 C -2.00\n에실로 홈피스 주문 가능 도수",
+       "RX S -10.00~+7.00 C -6.00\n다비젠 RX 기준 (다비치 자료)",
        "RX S -10.00~+6.00 C -6.00\n니콘 카탈로그 BLUV PLUS",
        "RX S -12.00~+8.00 C -6.00\n바리락스 이머시아 (가입도 0.75~3.50)",
        "RX S -10.00~+6.00 C 0\nRX S -9.50~+6.00 C -0.50\nRX S -9.00~+6.00 C -1.00\nRX S -8.50~+6.00 C -1.50\nRX S -8.00~+6.00 C -2.00\nRX S -7.50~+6.00 C -2.50\nRX S -7.00~+6.00 C -3.00\nRX S -6.50~+6.00 C -3.50\nRX S -6.00~+6.00 C -4.00\nRX S -5.50~+6.00 C -4.50\nRX S -5.00~+6.00 C -5.00\nRX S -4.50~+6.00 C -5.50\nRX S -4.00~+6.00 C -6.00\n근시+난시 합 -10.00~+6.00, 난시 -6.00까지 (자이스 오피스 생산 범위)"
       ],
       [
        "도수 1.67",
-       "",
+       "RX S -12.00~+8.00 C -6.00\n다비젠 RX 기준 (다비치 자료)",
        "RX S -12.00~+6.00 C -6.00\n니콘 카탈로그 BLUV PLUS",
        "RX S -12.00~+9.00 C -6.00\n바리락스 이머시아 (가입도 0.75~3.50)",
        "RX S -12.00~+8.00 C 0\nRX S -11.50~+8.00 C -0.50\nRX S -11.00~+8.00 C -1.00\nRX S -10.50~+8.00 C -1.50\nRX S -10.00~+8.00 C -2.00\nRX S -9.50~+8.00 C -2.50\nRX S -9.00~+8.00 C -3.00\nRX S -8.50~+8.00 C -3.50\nRX S -8.00~+8.00 C -4.00\nRX S -7.50~+8.00 C -4.50\nRX S -7.00~+8.00 C -5.00\nRX S -6.50~+8.00 C -5.50\nRX S -6.00~+8.00 C -6.00\n근시+난시 합 -12.00~+8.00, 난시 -6.00까지 (자이스 오피스 생산 범위)"
       ],
       [
        "시야 범위",
-       "img:of1",
+       "",
        "img:of2",
        "img:of3",
        "img:of4"
       ],
       [
        "특징",
-       "가성비 최고 사무용",
-       "시야 전체 36% 확장",
+       "가성비 우수한 기본형 기능성렌즈\n일상 사용에 적합한 밸런스 설계",
+       "눈 보호 BLUV 시리즈의 피로 완화 기능성 렌즈",
        "멀티 모니터 시야 최적화",
        "완벽한 실내 맞춤형 설계"
       ],
       [
        "타입 / 거리",
-       "A타입 0.75(-)\nB타입 1.00(-)",
-       "0.75 ~ 1.50\n1.2m 설계",
+       "가입도\n+0.30 / +0.60 / +0.90",
+       "+0.50 ~ +1.75\n1.2m 설계",
        "9mm\nMid (1.5m) / Room (3m)",
        "+0.50 ~ +1.75\n4m까지 설계 가능"
       ],
@@ -3534,6 +3560,18 @@ div.fc-pr .fc-hint,.fc-card.open .fc-hint{visibility:hidden}
        "",
        "S -6.00~0.00 C -2.00\nS +0.25~+6.00 C -2.00\nS -5.00~0.00 C -4.00\n호야 500 도수 범위와 같음",
        ""
+      ],
+      [
+       "타입 / 거리",
+       "40cm",
+       "40cm",
+       "60cm"
+      ],
+      [
+       "사용",
+       "권장 시간 10~20분",
+       "권장 시간 10~20분",
+       "권장 시간 30~40분"
       ],
       [
        "설계",
@@ -7495,7 +7533,7 @@ var FC=(function(){
     if(e.target.closest('.fc-rg'))return;
     var c=e.target.closest('.fc-card.tap');if(c){set(c,!c.classList.contains('open'));sync()}
   });
-  return {view:view,btn:'<button type="button" class="fc-all">전체 할인가 한번에 보기</button>'};
+  return {price:price,view:view,btn:'<button type="button" class="fc-all">전체 할인가 한번에 보기</button>'};
 })();
 /* x192 끝 */
 function lxView0(s){
@@ -8234,8 +8272,39 @@ var GL=(function(){
   return {has:has,page:page};
 })();
 /*<GL*/
+/* x193 돋보기·사무용 = 경산 CT북 모양, 한 화면 */
+var OF=(function(){
+  function tabs(c){var t=c.sections.filter(function(s){return s.type==='table'&&isCardTable(s)});return {r:t.filter(function(s){return /돋보기/.test(s.title||'')})[0],o:t.filter(function(s){return /사무/.test(s.title||'')})[0]}}
+  function has(c){if(c.id!=='office')return false;var t=tabs(c);return !!(t.r&&t.o)}
+  function cards(s,rd){
+    var idx=s.rows.filter(function(r){return isIdx(r[0])}),rgs=s.rows.filter(function(r){return /^도수\s*1\./.test(String(r[0]).trim())});
+    return s.columns.slice(1).map(function(col,j){
+      var n=lxName(col),g=riGroups(idx,j,rgs).map(riSlot),any=false,C=function(k){return lxCell(lxRow(s,k),j)};
+      var rows=g.map(function(x){var p=FC.price(x.v);if(p.sale)any=true;return '<span class="fc-r"><span class="fc-k">'+esc(x.k)+'</span><span class="fc-v">'+p.h+'</span></span>'}).join('')||'<span class="fc-no">매장에 문의해 주세요</span>';
+      var chips=g.map(function(x){return rgChip(x.rg).replace('도수 범위 ▾',esc(x.k))}).join('');
+      var br=function(v){return v?esc(v).replace(/\n/g,'<br>'):'-'},ft=rd?[C('설계'),C('사용')].filter(Boolean).join('\n'):C('특징');
+      var nm=rd&&/^(기본형|블루라이트)$/.test(n.name)?n.name+' 돋보기':n.name;
+      return '<article class="card fc-card'+(any?' tap':'')+'"><span class="fc-g">'+esc((rd?C('카드 태그'):n.sub)||n.sub||' ')+'</span><span class="name">'+esc(nm)+'</span>'+
+        (any?'<button type="button" class="fc-pr" aria-pressed="false">'+rows+'<span class="fc-hint">눌러서 할인가 보기</span></button>':'<div class="fc-pr">'+rows+'</div>')+
+        '<dl class="of-kv"><dt>타입 / 거리</dt><dd>'+br(C('타입 / 거리'))+'</dd></dl><dl class="of-kv"><dt>특징</dt><dd>'+br(ft)+'</dd></dl>'+
+        '<div class="fc-rg of-rg">'+(chips?'<span class="lx-rgl">도수 범위</span><div>'+chips+'</div>':'')+'</div></article>';
+    });
+  }
+  function page(c){
+    var t=tabs(c),a=cards(t.r,1),b=cards(t.o,0),links=(c.links||[]).filter(function(l){return safeUrl(l.url)});
+    return '<div class="head"><div class="head-txt"><h1>'+esc(c.name)+'</h1>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')+
+      (links.length?'<div class="links">'+links.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label||'자세히 보기')+' ↗</a>'}).join('')+'</div>':'')+'</div><div class="ctrls">'+FC.btn+'</div></div>'+
+      '<section class="sec"><div class="lx-wrap"><div class="fc of"><div class="of-grid" style="--n:'+(a.length+b.length)+'">'+
+      '<h2 class="of-h" style="grid-column:span '+a.length+'">돋보기 <small>독서, 휴대폰처럼 가까운 거리만 볼 때</small></h2><h2 class="of-h of-h2" style="grid-column:span '+b.length+'">사무용 <small>모니터, 책상, 실내 거리까지 함께 볼 때</small></h2>'+
+      a.join('')+b.join('')+'</div></div></div>'+[t.r,t.o].map(function(s){return s.note?'<p class="note">'+esc(s.note)+'</p>':''}).join('')+'</section>'+
+      c.sections.filter(function(s){return s!==t.r&&s!==t.o}).map(function(s){return secView(s,true)}).join('')+footHtml();
+  }
+  return {has:has,page:page};
+})();
+/* x193 끝 */
 function catView(c){
   if(GL.has(c)) return GL.page(c);
+  if(OF.has(c)) return OF.page(c); /* x193 */
   if(c.id==='contact') return contactView(c);
   if(c.id==='menu') return menuView(c);
   if(c.id==='photo'&&c.sections.some(phCardTable)) return photoView(c);
