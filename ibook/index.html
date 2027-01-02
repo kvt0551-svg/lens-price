@@ -2311,15 +2311,10 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 @media (max-width:900px){.tc-two,.tc-bl3{grid-template-columns:1fr}.tc-gd,.tc-gd.tc-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.tc-lad{grid-template-columns:92px repeat(4,minmax(0,1fr))}.tc-lad .tc-lens{width:min(76px,100%)}}
 /* /x169 */
 /*GL>*/
-/* x179 단초점 한눈에 가격표 */
-.gl-btn{margin-left:auto;padding:11px 20px;border:1.5px solid var(--brand);border-radius:12px;background:var(--surface);color:var(--brand);font-size:15px;font-weight:800;cursor:pointer;white-space:nowrap}
-.gl-btn:hover{background:var(--brand-soft)}
+/* x180 단초점 메인 화면 = 한눈에 가격표 */
 .gl{display:grid;gap:8px}
 .gl .g0{--g:#3F6FD8;--gh:#5A87EA}.gl .g1{--g:#6D4BD8;--gh:#8365E4}.gl .g2{--g:#0C8A70;--gh:#1A9F83}.gl .g3{--g:#A86C00;--gh:#BF7E0C}
 .gl-bh.g0{--g:#3F6FD8}.gl-bh.g1{--g:#6D4BD8}.gl-bh.g2{--g:#0C8A70}.gl-bh.g3{--g:#A86C00}
-.gl-cap{display:flex;padding-left:10px;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:20px}
-.gl-cap b,.gl-cap em{font-weight:900;font-style:italic}.gl-cap em{color:#1f7fd0}
-.gl-cap span{margin-left:auto;font-size:13px;color:var(--muted)}
 .gl-scroll{overflow-x:auto}
 .gl-t{width:100%;min-width:1240px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
 .gl-t tr>:first-child{width:112px}
@@ -2347,20 +2342,8 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 .gl-box{display:grid;grid-template-rows:auto minmax(0,1fr);width:min(640px,100%);max-height:88vh;overflow:hidden;border-radius:18px;background:var(--surface);box-shadow:0 20px 50px rgba(18,26,38,.35)}
 .gl-bh{display:flex;align-items:center;gap:10px;padding:14px 16px 14px 20px;background:var(--g);color:#fff}
 .gl-bh b{font-size:20px;font-weight:800}.gl-bh span{font-size:13px;font-weight:700}
-.gl-bh i{margin-left:auto;font-size:12px;font-style:normal;font-weight:600;opacity:.9}
 .gl-its{display:grid;align-content:start;gap:10px;padding:14px 16px 16px;overflow:auto}
-.gl-it{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
-.gl-ih{display:flex;align-items:center;gap:10px}
-.gl-ih i{padding:2px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:13px;font-style:normal;font-weight:800}
-.gl-ih>b{font-size:16px;font-weight:800}
-.gl-ih em{margin-left:auto;font-style:normal;white-space:nowrap}.gl-ih em b{font-size:18px;font-weight:900;color:var(--brand)}.gl-ih em b.sale{color:var(--sale)}.gl-ih em s{margin-right:6px;font-size:13px;color:var(--muted)}
-.gl-it dl{display:grid;gap:4px;margin:0;font-size:14px}.gl-it dl div{display:grid;grid-template-columns:72px 1fr;gap:8px}
-.gl-it dt{font-weight:700;color:var(--muted)}.gl-it dd{margin:0}
-.gl-it summary{font-size:13px;font-weight:800;color:var(--brand);cursor:pointer}
-.gl-rg{display:grid;gap:8px;max-width:340px;padding-top:8px}
 .gl-pop{cursor:pointer}.gl-pop>*{cursor:auto;outline:0}
-.gl-wbox{width:min(1520px,100%);max-height:calc(100vh - 60px);overflow:auto;padding:20px 18px 18px 10px;border-radius:20px;background:var(--surface);box-shadow:0 20px 60px rgba(18,26,38,.4)}
-.gl-win+.gl-pop{z-index:71}
 .gl-sale{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:center;gap:0 3px;width:100%;height:36px;padding:0;border:0;background:none;color:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
 .gl-sale .was{grid-column:1/-1;font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap}
 .gl-sale i{font-style:normal;font-weight:800;white-space:nowrap}
@@ -2371,6 +2354,46 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
 .gl-sale.open .now{display:block;grid-column:1/-1;color:var(--sale);animation:glPop .3s ease-out}
 @keyframes glPop{from{transform:scale(.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.gl-sale.open .now{animation:none}}
+.gl-head h1 em{margin-left:6px;font-style:normal;color:var(--brand)}
+.gl-box{width:auto;min-width:min(440px,100%);max-width:100%}
+.gl-t{min-width:1080px}
+.gl-t td b,.gl-sale .was{font-size:17px}.gl-t tbody td{height:52px}.gl-sale{height:44px}
+.gl-gr th{padding:7px 3px;font-size:15px}.gl-h button{min-height:56px;font-size:15.5px}.gl-h button small{font-size:12px}
+.gl-t td small{font-size:12px}.gl-t tbody th{font-size:14.5px}.gl-t tbody th b{font-size:18px}
+.gl-sale .hint{font-size:11px}.gl-sale.open .was{font-size:12.5px}.gl-sale.open .off{font-size:10.5px}
+.gl-t tr>:first-child{width:134px}
+.gl-t th,.gl-t td{padding:2px 3px}
+main:has(.gl) .foot{margin-top:14px}
+@media (max-height:800px){
+  .gl-head{margin-bottom:8px}.gl-head h1{font-size:26px}
+  .gl-gr th{padding:4px 3px}.gl-h button{min-height:48px;font-size:14px}
+  .gl-t tbody td{height:40px;padding:1px 3px}.gl-sale{height:34px}.gl-t td b,.gl-sale .was{font-size:15px}.gl-t td small{font-size:11px}.gl-sale .hint{font-size:10px;line-height:1.2}
+}
+.gl-its{padding:10px 24px 20px}
+.gl-box:has(.gl-tabs){grid-template-rows:auto auto minmax(0,1fr)}
+.gl-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px 4px}.gl-tabs.g0{--g:#3F6FD8}
+.gl-tabs button{padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.gl-tabs button:hover{border-color:var(--g)}.gl-tabs button[aria-pressed=true]{border-color:var(--g);background:var(--g);color:#fff}
+.gl-n{display:block;width:100%;padding:0;border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;line-height:1.25;letter-spacing:-.03em;white-space:nowrap;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
+.gl-n:hover{color:var(--brand);text-decoration-style:solid}
+@media (max-height:800px){.gl-n{font-size:11px;line-height:1.2}}
+.gl-two2{display:flex;align-items:flex-start;gap:30px}
+.gl-info{flex:none;box-sizing:border-box;width:330px;padding:4px 30px 4px 0;border-right:1px solid var(--line);align-self:stretch}
+.gl-info.g0{--tc:#3F6FD8;--tc2:#2B56B8;--td:#1D4196}.gl-info.g1{--tc:#6D4BD8;--tc2:#5433B8;--td:#42269A}.gl-info.g3{--tc:#B87607;--tc2:#935E00;--td:#7A4E00}
+.gl-info .lu-pills{gap:10px;padding:0}.gl-info .lu-pill{min-height:48px;padding:0 14px;gap:10px;font-size:16.5px}
+.gl-info .lu-ck{width:22px;height:22px}.gl-info .lu-i{width:28px;height:28px}
+.gl-info .lu-spec{gap:10px;padding:18px 0 0}.gl-info .lu-spec div{align-items:start;gap:12px}
+.gl-info .lu-spec dt{min-width:66px;padding:4px 0;font-size:14.5px}.gl-info .lu-spec dd{padding-top:4px;font-size:15px;line-height:1.4;white-space:normal;overflow:visible;word-break:keep-all}
+.gl-info .lu-ex{gap:10px;margin:16px 0 0;padding-top:14px}.gl-info .lu-ex div{grid-template-columns:66px minmax(0,1fr);gap:12px;font-size:14.5px;line-height:1.5}
+.gl-info .lu-ex dt{text-align:center;font-weight:700;color:var(--muted)}.gl-info .lu-ex dd{color:var(--ink);word-break:keep-all}
+.gl-info dd>span{display:block}.gl-info dd>span+span{margin-top:6px}.gl-info dd i{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--td)}
+.gl-rgs{flex:0 1 calc(var(--k)*320px + (var(--k) - 1)*26px);display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:26px;min-width:0}
+.gl-rgs section{display:grid;align-content:start;gap:8px;min-width:0}
+.gl-rgs h3{margin:0;font-size:22px;font-weight:900;color:var(--brand)}
+.gl-no{margin:0;padding:12px 30px 12px 0;font-size:16px;color:var(--muted)}
+.gl-its{padding:18px 24px 22px}
+.gl-many{width:min(100%,max(930px,calc(382px + var(--k)*346px)))}.gl-many .gl-rgs{flex:1 1 0;max-width:calc(var(--k)*460px)}.gl-many .gl-its{min-height:440px}
+.gl-box:not(.gl-many){width:min(100%,calc(382px + var(--k)*346px))}
 /*<GL*/
 </style>
 <div id="app"></div>
@@ -3409,7 +3432,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "표준",
        "호야 K BLUE 200",
-       "20000",
+       "40,000→20,000",
        "Super V 강화 코팅",
        "Sphere",
        "21%",
@@ -3421,7 +3444,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "표준",
        "호야 K BLUE 300",
-       "30000",
+       "60,000→30,000",
        "Super V 강화 코팅",
        "Aspheric",
        "21%",
@@ -3433,7 +3456,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "중급",
        "Nikon BLUV",
-       "60000",
+       "100,000→60,000",
        "ECC UV (전면 UV 100%)",
        "Aspheric",
        "34.5%",
@@ -3493,7 +3516,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "고급",
        "아이젠 스타트",
-       "160000",
+       "250,000→160,000",
        "Crizal Sapphire HR",
        "DualOptim 단초점 (맞춤 제작)",
        "32%",
@@ -3553,7 +3576,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "표준",
        "호야 K BLUE 500",
-       "50000",
+       "100,000→50,000",
        "Super V 강화 코팅",
        "Aspheric",
        "21%",
@@ -3577,7 +3600,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "고급",
        "Nikon BLUV",
-       "99000",
+       "165,000→99,000",
        "ECC UV (전면 UV 100%)",
        "Aspheric",
        "34.5%",
@@ -3597,6 +3620,18 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
        "S 0.25~4.00 C -2.00\nS -6.00~0.00 C -3.00",
        "메이저 코팅",
        "자외선 가드"
+      ],
+      [
+       "표준",
+       "펜탁스 양면비구면",
+       "80000",
+       "OCC · UV400",
+       "양면비구면 (전·후면)",
+       "22%",
+       "왜곡 감소, 두께 감소",
+       "",
+       "초발수 코팅",
+       "블루라이트 가드"
       ]
      ],
      "note": "",
@@ -3649,7 +3684,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "고급",
        "아이젠 스타트",
-       "176000",
+       "350,000→176,000",
        "Crizal Sapphire HR",
        "DualOptim 단초점 (맞춤 제작)",
        "32%",
@@ -3661,7 +3696,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "프리미엄",
        "Nikon SeeMax AP",
-       "210000",
+       "400,000→210,000",
        "SEE+ UV / SEE BLUV 선택",
        "양면비구면",
        "SEE BLUV 선택 시 차단",
@@ -3721,7 +3756,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "표준",
        "호야 K BLUE 700",
-       "70000",
+       "140,000→70,000",
        "Super V 강화 코팅",
        "Aspheric",
        "21%",
@@ -3745,7 +3780,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "고급",
        "Nikon BLUV",
-       "150000",
+       "250,000→150,000",
        "ECC UV (전면 UV 100%)",
        "Aspheric",
        "34.5%",
@@ -3765,6 +3800,18 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
        "S -8.00~-3.00 C -2.00\nS -10.00~-8.25 C 0\nRX S -12.00~+8.00 C -4.00\n주문 제작(RX)은 금액이 별도예요 · 매장 문의",
        "메이저 코팅",
        "블루라이트 스마트 가드"
+      ],
+      [
+       "표준",
+       "펜탁스 양면비구면",
+       "120000",
+       "OCC · UV400",
+       "양면비구면 (전·후면)",
+       "22%",
+       "왜곡 감소, 두께 감소",
+       "",
+       "초발수 코팅",
+       "블루라이트 가드"
       ]
      ],
      "note": "",
@@ -3817,7 +3864,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "고급",
        "아이젠 스타트",
-       "256000",
+       "450,000→256,000",
        "Crizal Sapphire HR",
        "DualOptim 단초점 (맞춤 제작)",
        "32%",
@@ -3877,36 +3924,12 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "표준",
        "펜탁스",
-       "90000",
+       "180,000→90,000",
        "OCC · UV400",
        "Aspheric",
        "22%",
        "합리적인 안경렌즈 추천 제품",
        "S -13.00~-2.25 C -2.00\nS -10.00~-2.25 C -4.00\nS -12.00~-10.25 C -2.50\nS -15.00~-13.25 C 0\nS 2.00~6.00 C -1.50\n-13.25 이하는 0.50 단위 일부만 있어요 (매장 확인)",
-       "초발수 코팅",
-       "블루라이트 가드"
-      ],
-      [
-       "중급",
-       "퍼펙트 클리어 양비",
-       "150000",
-       "퍼펙트 UV",
-       "양면비구면 (전·후면)",
-       "30%",
-       "양면 복합 설계로 좌우 두께·왜곡 감소",
-       "S -8.00~-3.00 C -4.00\nS -12.00~-8.25 C -2.00\nS -16.00~-12.25 C 0\nS 2.25~6.00 C -2.00\n-12.25 이하는 0.50 단위만 있어요",
-       "초발수 코팅",
-       "블루라이트 가드"
-      ],
-      [
-       "중급",
-       "DG MAXI-V",
-       "199000",
-       "UVTECT Lite",
-       "Bi-Aspheric",
-       "22%",
-       "두께 감소, 깨끗하고 투명한 렌즈",
-       "S -8.00~-4.00 C -4.00",
        "초발수 코팅",
        "블루라이트 가드"
       ],
@@ -3921,6 +3944,18 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
        "S -10.00~-3.00 C -2.00\nS -12.00~-10.25 C 0\nRX S -18.00~+10.00 C -4.00\n주문 제작(RX)은 금액이 별도예요 · 매장 문의",
        "메이저 코팅",
        "블루라이트 스마트 가드"
+      ],
+      [
+       "표준",
+       "펜탁스 양면비구면",
+       "150000",
+       "OCC · UV400",
+       "양면비구면 (전·후면)",
+       "22%",
+       "왜곡 감소, 두께 감소",
+       "",
+       "초발수 코팅",
+       "블루라이트 가드"
       ]
      ],
      "note": "",
@@ -3961,7 +3996,7 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
       [
        "고급",
        "아이젠 스타트",
-       "384000",
+       "650,000→384,000",
        "Crizal Sapphire HR",
        "DualOptim 단초점 (맞춤 제작)",
        "32%",
@@ -4012,43 +4047,6 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
        "caption": ""
       }
      ]
-    },
-    {
-     "type": "table",
-     "title": "개인맞춤 렌즈 한눈에 비교",
-     "columns": [
-      "굴절률",
-      "국내 개인맞춤",
-      "아이젠 스타트",
-      "자이스 수퍼브"
-     ],
-     "rows": [
-      [
-       "1.56",
-       "99000",
-       "160000",
-       "256000"
-      ],
-      [
-       "1.6",
-       "150000",
-       "176000",
-       "280000"
-      ],
-      [
-       "1.67",
-       "230000",
-       "256000",
-       "350000"
-      ],
-      [
-       "1.74",
-       "360000",
-       "384000",
-       "504000"
-      ]
-     ],
-     "note": ""
     },
     {
      "type": "table",
@@ -4193,20 +4191,6 @@ body:has(.cx) main{padding-top:18px;padding-bottom:14px;gap:12px}
        "1.74 초박형 소재\n블루라이트 22% · OCC 코팅 · UV400",
        "",
        "1.74 초박형에 블루라이트 차단도 필요할 때"
-      ],
-      [
-       "퍼펙트 클리어 양비",
-       "1.74 양면비구면 렌즈",
-       "1.74 + 양면비구면으로 아주 얇게\n좌우 두께와 왜곡을 줄였어요\n블루라이트 30% 차단",
-       "",
-       "1.74에서 두께와 좌우 왜곡을 더 줄이고 싶을 때"
-      ],
-      [
-       "DG MAXI-V",
-       "깨끗하고 투명한 1.74 양면비구면",
-       "양면비구면 1.74로 두께 감소\n깨끗하고 투명한 렌즈\n블루라이트 22% · UVTECT Lite 코팅",
-       "",
-       "1.74 양면비구면을 깨끗하고 투명하게 원할 때"
       ]
      ],
      "note": "단초점 \"제품 비교\"에서만 보여요. 상품명은 위 표와 똑같이 적어 주세요 (제품군은 \"호야 K BLUE\"처럼 묶인 이름). 장점은 줄마다 하나씩, 앞의 2줄만 보여요."
@@ -7783,17 +7767,18 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&PZ)pzClose()});
 app.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('cmp-layer')){cmpReset();render()}});
 /*GL>*/
-/* ---------- 단초점 "한눈에 가격표" (x179, 사장님 2027-01-01: 경산 CT북처럼, 바꾸지 말고 버튼 하나 따로) ----------
-   새 자료 없이 단초점 1.56~1.74 라인업 표와 기능성렌즈 표의 가격을 바로 읽어 표 하나로 보여 줌. "한눈에 가격표"는 창으로 뜸.
-   정상가가 먼저 보이고 누르면 그 제품의 모든 굴절률이 할인가로 (경산 CT북과 같음), 제품 이름을 누르면 특징 창. 닫기 버튼 없이 창 바깥을 누르면 닫힘. */
+/* ---------- 단초점 탭 메인 화면 = "한눈에 가격표" (x180, 사장님 2027-01-02) ----------
+   전의 굴절률별 카드·비교 대신 이 표가 바로 나옴 (x179의 창 방식은 끝남). 가격·도수 범위는 단초점 1.56~1.74 표에서 바로 읽고, 다비젠만 기능성렌즈 표에서 읽음.
+   "정상가→할인가"로 적힌 칸은 정상가가 먼저 보이고 누르면 그 제품의 모든 굴절률이 할인가로. 제품 이름을 누르면 굴절률별 도수 범위 창(바깥을 누르면 닫힘). */
 var GL=(function(){
-  var KEY='한눈에 가격표',DATA=[],WIN=null,POP=null,BACK=null;
-  var G=['기본 · 표준 렌즈','프리미엄 렌즈','피로감소형 기능성렌즈','개인맞춤 렌즈'];
+  var KEY='한눈에 가격표',DIFF='왜곡 차이 비교',DATA=[],POP=null,BACK=null;
+  var G=['기본 · 표준 렌즈','프리미엄 렌즈','','개인맞춤 렌즈'];
   /* 일반 렌즈를 묶는 열. 여기 없는 새 제품은 제 이름으로 프리미엄 쪽에 열이 생김 */
-  var COLS=[['실속 렌즈',/MK 블루라이트|스마트 블루|옵톡스/],['수입 블루라이트',/K BLUE|펜탁스/],['양면비구면',/^K 양면비구면|퍼펙트 클리어|MAXI-V/]];
+  var COLS=[['실속 렌즈',/MK 블루라이트|스마트 블루|옵톡스|^K 양면비구면/],['수입 블루라이트',/K BLUE|펜탁스/]];
   var SUB={'수입 블루라이트':'호야 · 펜탁스','자이스 클리어뷰':'젠틀몬스터 전용','MYOPSEE NL':'고도근시용'};
   var DZ=['구면','비구면','양면비구면'];
   function dz(d){return /양면|bi-?aspheric/i.test(d)?2:/aspheric|비구면/i.test(d)?1:/sphere|구면/i.test(d)?0:1}
+  function dzName(d){return /양면|bi-?aspheric/i.test(d)?'양면비구면 설계':/clearform/i.test(d)?'프리폼 설계 (ClearForm)':/aspheric/i.test(d)?'비구면 설계 (Aspheric)':/sphere/i.test(d)?'구면 설계 (Sphere)':d}
   function price(v){var l=String(v||'').split('\n')[0].trim(),m=l.match(PRICE_RE);if(m)return {was:num(m[2]),now:num(m[3])};var n=num(l);return n?{now:n}:null}
   function collect(c){
     var out=[],by={};
@@ -7805,7 +7790,7 @@ var GL=(function(){
       t.rows.forEach(function(r){
         function v(n){var i=cs.indexOf(n);return i<0||r[i]==null?'':String(r[i]).trim()}
         var name=v('상품명'),p=price(v('가격'));if(!name||!p)return;
-        var bl=v('블루라이트 차단'),it={idx:m[1],dz:dz(v('설계')),name:name,p:p,rg:v('도수 범위'),kv:[['설계',v('설계')],['코팅',[v('코팅 종류'),v('코팅')].filter(Boolean).join(' · ')],['블루라이트',[v('블루라이트 종류'),bl==='-'?'':bl].filter(Boolean).join(' · ')],['특징',v('특징')]]};
+        var it={idx:m[1],dz:dz(v('설계')),name:name,p:p,rg:v('도수 범위'),in:{ct:v('코팅 종류'),bt:v('블루라이트 종류'),dz:custom?'개인맞춤 설계 (Freeform)':dzName(v('설계')),b:v('블루라이트 차단'),c:v('코팅'),f:v('특징')}};
         if(custom)return add(name,3,it);
         var h=COLS.filter(function(x){return x[1].test(name)})[0];
         add(h?h[0]:name,h?0:1,it);
@@ -7814,21 +7799,21 @@ var GL=(function(){
     var fc=catById('functional'),t=fc&&fc.sections.filter(function(x){return x.type==='table'&&x.columns&&x.columns[0]==='굴절률'})[0];
     if(t)t.columns.forEach(function(col,j){
       if(!j)return;
-      var hd=String(col).split('\n'),nm=hd[0].trim();
+      var nm=String(col).split('\n')[0].trim();if(nm!=='다비젠')return;
       function g(n){var r=t.rows.filter(function(r){return String(r[0]).trim()===n})[0];return r?String(r[j]||'').trim():''}
       t.rows.forEach(function(r){
         var k=String(r[0]).trim();if(!/^1\.\d+$/.test(k))return;var p=price(r[j]);if(!p)return;
         var b=bucket(k),idx=b==='1.5'?'1.56':b==='1.6'?'1.60':b;
-        add(nm,2,{idx:idx,lab:/^1\.50?$/.test(k)?'1.50':'',dz:1,name:nm,p:p,rg:g('도수 '+k),kv:[['설계',g('설계')],['가입도',g('가입도')],['특징',g('카드 특징')]]}).sub=(hd[1]||'').trim();
+        add(nm,3,{idx:idx,lab:/^1\.50?$/.test(k)?'1.50':'',dz:1,name:nm,p:p,rg:g('도수 '+k)});
       });
     });
     out=out.filter(function(F){return F.items.length});
-    /* 다비젠은 기능성 표와 개인맞춤 표에 같은 값으로 두 번 있음: 금액이 모두 같을 때만 한 열로 */
-    var fd=out.filter(function(F){return F.grp===2&&F.name==='다비젠'})[0];
-    if(fd)out=out.filter(function(F){return !(F.grp===3&&F.name==='Davi Zen'&&F.items.every(function(a){return fd.items.some(function(b){return b.idx===a.idx&&b.p.now===a.p.now})}))});
+    /* 단초점 표의 Davi Zen은 다비젠과 같은 렌즈: 금액이 모두 같을 때만 한 열로. 다비젠이 개인맞춤 맨 앞 */
+    var fd=out.filter(function(F){return F.name==='다비젠'})[0];
+    if(fd)out.forEach(function(F){if(F.name==='Davi Zen')F.items.forEach(function(a){fd.items.forEach(function(b){if(b.idx===a.idx)b.in=a.in})})});
+    if(fd)out=[fd].concat(out.filter(function(F){return F!==fd&&!(F.name==='Davi Zen'&&F.items.every(function(a){return fd.items.some(function(b){return b.idx===a.idx&&b.p.now===a.p.now})}))}));
     return out.sort(function(a,b){return a.grp-b.grp});
   }
-  function pr(p){return (p.was?'<s>'+won(p.was)+'원</s>':'')+'<b'+(p.was?' class="sale"':'')+'>'+won(p.now)+'원</b>'}
   function cell(p){if(!p.was)return '<b>'+won(p.now)+'원</b>';var pct=Math.round((1-p.now/p.was)*100);
     return '<button type="button" class="gl-sale" aria-pressed="false"><span class="was">'+won(p.was)+'<u>원</u></span><i class="off">↓'+pct+'%</i><b class="now">'+won(p.now)+'원</b><i class="hint">눌러서 할인가 보기</i></button>'}
   function has(c){return c.id==='single'&&!ui.edit&&c.sections.some(function(t){return t.type==='table'&&t.lineup})}
@@ -7837,38 +7822,64 @@ var GL=(function(){
     F.forEach(function(f){var l=gs[gs.length-1];if(l&&l.g===f.grp)l.n++;else gs.push({g:f.grp,n:1});f.items.forEach(function(it){var k=it.dz+'|'+it.idx;if(!rows[k]){rows[k]=it;rk.push(k)}})});
     rk.sort(function(a,b){a=rows[a];b=rows[b];return (a.dz===2)-(b.dz===2)||a.idx-b.idx||a.dz-b.dz});
     var as=c.sections.filter(function(x){return x.type==='notes'&&/난시 추가/.test(x.title||'')})[0];
-    return '<section class="gl"><div class="gl-cap"><b>단초점렌즈</b> <em>한눈에 가격 비교</em><span>제품 이름을 누르면 특징과 도수 범위가 나와요 · 창 바깥을 누르면 닫혀요</span></div><div class="gl-scroll"><table class="gl-t"><thead><tr class="gl-gr"><td></td>'+
+    return '<section class="gl"><div class="gl-scroll"><table class="gl-t"><thead><tr class="gl-gr"><td></td>'+
       gs.map(function(g){return '<th scope="colgroup" colspan="'+g.n+'" class="g'+g.g+'">'+G[g.g]+'</th>'}).join('')+'</tr><tr><td></td>'+
       F.map(function(f,i){return '<th scope="col" class="gl-h g'+f.grp+'"><button type="button" data-gl="'+i+'">'+esc(f.name).replace('수입 블루라이트','수입<br>블루라이트').replace('디지털 인디비주얼','디지털<br>인디비주얼')+(f.sub?'<small>'+esc(f.sub)+'</small>':'')+'</button></th>'}).join('')+'</tr></thead><tbody>'+
-      rk.map(function(k,i){var R=rows[k];return '<tr'+(R.dz===2&&rows[rk[i-1]]&&rows[rk[i-1]].dz!==2?' class="gl-two"':'')+'><th scope="row"><b>'+esc(R.idx)+'</b><span>'+DZ[R.dz]+'</span></th>'+F.map(function(f){
+      rk.map(function(k,i){var R=rows[k];return '<tr'+(R.dz===2&&rows[rk[i-1]]&&rows[rk[i-1]].dz!==2?' class="gl-two"':'')+'><th scope="row"><b>'+esc(R.idx)+'</b><span>'+DZ[R.dz]+'</span></th>'+F.map(function(f,fi){
         var its=f.items.filter(function(x){return x.idx===R.idx&&x.dz===R.dz});
-        return its.length?'<td>'+its.map(function(x){var n=x.lab||(x.name===f.name?'':x.name);return '<div>'+cell(x.p)+(n?'<small>'+esc(n)+'</small>':'')+'</div>'}).join('')+'</td>':'<td class="x">-</td>'}).join('')+'</tr>'}).join('')+
-      '</tbody></table></div><p class="gl-tip">가격은 양쪽(한 벌) · 일반 난시 기준이에요.'+(as?String(as.text||'').split('\n').filter(Boolean).map(function(l){return '<span>'+esc(l)+'</span>'}).join(''):'')+'</p></section>';
+        return its.length?'<td>'+its.map(function(x){return '<div>'+cell(x.p)+(x.lab?'<small>'+esc(x.lab)+'</small>':x.name===f.name?'':'<button type="button" class="gl-n" data-gl="'+fi+'" data-gn="'+esc(x.name)+'">'+esc(x.name)+'</button>')+'</div>'}).join('')+'</td>':'<td class="x">-</td>'}).join('')+'</tr>'}).join('')+
+      '</tbody></table></div><p class="gl-tip"><span>제품 이름을 누르면 도수 범위가 나와요.</span>가격은 양쪽(한 벌) · 일반 난시 기준이에요.'+(as?String(as.text||'').split('\n').filter(Boolean).map(function(l){return '<span>'+esc(l)+'</span>'}).join(''):'')+'</p></section>';
   }
   function layer(cls,label,html){var el=document.createElement('div');el.className='gl-pop '+cls;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',label);el.innerHTML=html;document.body.appendChild(el);el.firstChild.tabIndex=-1;el.firstChild.focus();return el}
-  function close(){if(POP){POP.remove();POP=null;if(WIN)WIN.firstChild.focus()}else if(WIN){WIN.remove();WIN=null;if(BACK&&document.contains(BACK))BACK.focus()}}
-  function show(b){if(WIN)return;BACK=b;WIN=layer('gl-win',KEY,'<div class="gl-wbox">'+view(catById('single'))+'</div>')}
-  function open(i){
-    var f=DATA[i];if(!f||POP)return;
-    POP=layer('',f.name,'<div class="gl-box"><div class="gl-bh g'+f.grp+'"><b>'+esc(f.name)+'</b>'+(f.sub?'<span>'+esc(f.sub)+'</span>':'')+'<i>창 바깥을 누르면 닫혀요</i></div><div class="gl-its">'+f.items.map(function(it){
-      var rg=rgHtml(it.rg);
-      return '<section class="gl-it"><div class="gl-ih"><i>'+esc(it.lab||it.idx)+'</i><b>'+esc(it.name)+'</b><em>'+pr(it.p)+'</em></div><dl>'+it.kv.filter(function(p){return p[1]&&p[1]!=='-'}).map(function(p){return '<div><dt>'+p[0]+'</dt><dd>'+esc(p[1]).replace(/\n/g,'<br>')+'</dd></div>'}).join('')+'</dl>'+(rg?'<details><summary>도수 범위 보기</summary><div class="gl-rg">'+rg+'</div></details>':'')+'</section>'}).join('')+'</div></div>');
+  function close(){if(POP){POP.remove();POP=null;if(BACK&&document.contains(BACK))BACK.focus()}}
+  function page(c){
+    var d=c.sections.filter(function(s){return s.view===DIFF}),on=d.length&&ui.view.single===DIFF;
+    var evs=(S.events||[]).filter(function(e){return e.target===c.id&&(e.title||e.text)});
+    return '<div class="head gl-head"><div class="head-txt"><h1>'+esc(c.name)+' <em>'+(on?DIFF:KEY)+'</em></h1></div>'+(d.length?'<div class="ctrls"><div class="ctrl">'+seg('view',[{id:KEY,label:KEY},{id:DIFF,label:DIFF}],on?DIFF:KEY)+'</div></div>':'')+'</div>'+
+      (evs.length?'<div class="strips">'+evs.map(function(e){return '<div class="strip"><span class="chip">'+esc(e.tag||'이달의 행사')+'</span><b>'+esc(e.title)+'</b>'+(e.text?'<span class="t">'+esc(e.text)+'</span>':'')+'</div>'}).join('')+'</div>':'')+
+      (on?d.map(function(s){return secView(s,false)}).join(''):view(c))+footHtml();
+  }
+  /* 제품 하나의 도수 범위: 전부터 쓰던 도수표(rgHtml)를 굴절률별로 나란히 (사장님 01-02 "제품별로", "간단하게 말고 기존 것 살려서") */
+  function one(f,name){
+    var its=f.items.filter(function(x){return x.name===name}).sort(function(a,b){return a.idx-b.idx}),has=its.some(function(x){return rgZones(x.rg)});
+    return '<div class="gl-two2">'+info(its,f.grp)+(has?'<div class="gl-rgs" style="--k:'+its.length+'">'+its.map(function(it){return '<section><h3>'+esc(it.lab||it.idx)+'</h3>'+(rgHtml(it.rg)||'<p class="rg-none">매장에 문의해 주세요</p>')+'</section>'}).join('')+'</div>':'<p class="gl-no">도수 범위는 매장에 문의해 주세요.</p>')+'</div>';
+  }
+  /* 도수표 왼쪽 설명: 전 라인업 카드(luView)에 있던 것 그대로 (사장님 01-02). 굴절률마다 내용이 다르면 굴절률을 앞에 붙여 나눠 적음 */
+  function info(its,grp){
+    function each(k,fm){
+      var g=[];its.forEach(function(x){var v=x.in&&x.in[k];if(!v||v==='-')return;var h=g.filter(function(y){return y.v===v})[0];if(h)h.i.push(x.lab||x.idx);else g.push({v:v,i:[x.lab||x.idx]})});
+      return g.map(function(y){return '<span>'+(g.length>1?'<i>'+y.i.join(' · ')+'</i>':'')+(fm?fm(y.v):esc(y.v).replace(/\n/g,'<br>'))+'</span>'}).join('')}
+    function pill(k,ico,cls){var a=[];its.forEach(function(x){var v=x.in&&x.in[k];if(v&&a.indexOf(v)<0)a.push(v)});return a.map(function(v){return '<div class="lu-pill'+cls(v)+'">'+luIco('chk','lu-ck')+'<span>'+esc(v)+'</span>'+luIco(ico(v))+'</div>'}).join('')}
+    function dl(c,a){a=a.filter(function(p){return p[1]});return a.length?'<dl class="'+c+'">'+a.map(function(p){return '<div><dt>'+p[0]+'</dt><dd>'+p[1]+'</dd></div>'}).join('')+'</dl>':''}
+    return '<aside class="gl-info g'+grp+'"><div class="lu-pills">'+pill('ct',function(v){return /메이저/.test(v)?'stack':/초발수/.test(v)?'drops':'layers'},function(v){return /메이저|초발수/.test(v)?'':' gray'})+
+      pill('bt',function(v){return /자외선/.test(v)?'sun':'mon'},function(v){return /스마트/.test(v)?' smart':''})+'</div>'+
+      dl('lu-spec',[['설계',each('dz')],['차단율',each('b',function(b){return /%/.test(b)?'블루라이트 <b>약 '+esc(b)+' 차단</b>':esc(b)})]])+
+      dl('lu-ex',[['코팅 제품',each('c')],['특징',each('f')]])+'</aside>';
+  }
+  /* 여러 제품이 든 칸(실속 렌즈·수입 블루라이트)은 위 버튼으로 제품을 고름. 표 안의 제품 이름을 누르면 그 제품이 골라진 채로 열림 */
+  function open(i,btn,name){
+    var f=DATA[i];if(!f||POP)return;BACK=btn;
+    var ns=[];f.items.slice().sort(function(a,b){return a.dz===2||b.dz===2?(a.dz===2)-(b.dz===2)||a.idx-b.idx:a.idx-b.idx}).forEach(function(x){if(ns.indexOf(x.name)<0)ns.push(x.name)});
+    name=name||ns[0];
+    POP=layer('',f.name+' 도수 범위','<div class="gl-box'+(ns.length>1?' gl-many':'')+'" style="--k:'+Math.max.apply(null,ns.map(function(n){return f.items.filter(function(x){return x.name===n&&rgZones(x.rg)}).length||1}))+'"><div class="gl-bh g'+f.grp+'"><b>'+esc(f.name)+'</b><span>도수 범위</span></div>'+
+      (ns.length>1?'<div class="gl-tabs g'+f.grp+'">'+ns.map(function(n){return '<button type="button" data-gt="'+i+'" data-gn="'+esc(n)+'" aria-pressed="'+(n===name)+'">'+esc(n)+'</button>'}).join('')+'</div>':'')+
+      '<div class="gl-its">'+one(f,name)+'</div></div>');
   }
   document.addEventListener('click',function(e){
     if(!e.target.closest)return;
-    if(e.target===POP||e.target===WIN){close();return}
-    var b=e.target.closest('.gl-btn');if(b){show(b);return}
-    b=e.target.closest('[data-gl]');if(b){open(+b.getAttribute('data-gl'));return}
+    if(e.target===POP){close();return}
+    var b=e.target.closest('[data-gl]');if(b){open(+b.getAttribute('data-gl'),b,b.getAttribute('data-gn'));return}
+    b=e.target.closest('[data-gt]');if(b){b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});POP.querySelector('.gl-its').innerHTML=one(DATA[+b.getAttribute('data-gt')],b.getAttribute('data-gn'));return}
     b=e.target.closest('.gl-sale');if(!b)return;
     var on=!b.classList.contains('open'),ci=b.closest('td').cellIndex;
     b.closest('tbody').querySelectorAll('tr').forEach(function(tr){tr.cells[ci].querySelectorAll('.gl-sale').forEach(function(x){x.classList.toggle('open',on);x.setAttribute('aria-pressed',on)})});
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  function btn(){return '<button type="button" class="gl-btn" aria-haspopup="dialog">'+KEY+'</button>'}
-  return {has:has,btn:btn};
+  return {has:has,page:page};
 })();
 /*<GL*/
 function catView(c){
+  if(GL.has(c)) return GL.page(c);
   if(c.id==='contact') return contactView(c);
   if(c.id==='menu') return menuView(c);
   if(c.id==='photo'&&c.sections.some(phCardTable)) return photoView(c);
@@ -7881,7 +7892,7 @@ function catView(c){
   var ctrls='';
   /* refractive-index views (1.56, 1.60 ...) and picture/explanation views are two button groups */
   var vIdx=vs.filter(function(v){return /^1\.\d/.test(v.key)}),vOth=vs.filter(function(v){return !/^1\.\d/.test(v.key)}),vItem=function(v){return {id:v.key,label:v.key}};
-  var viewSeg=vs.length>1?(vIdx.length&&vOth.length?'<div class="views-split">'+seg('view',vIdx.map(vItem),cur)+'<span class="views-sep">더 알아보기</span>'+seg('view',vOth.map(vItem),cur)+(GL.has(c)?GL.btn():'')+'</div>':seg('view',vs.map(vItem),cur)):'',wide=vs.map(function(v){return v.key}).join('').length>34;
+  var viewSeg=vs.length>1?(vIdx.length&&vOth.length?'<div class="views-split">'+seg('view',vIdx.map(vItem),cur)+'<span class="views-sep">더 알아보기</span>'+seg('view',vOth.map(vItem),cur)+'</div>':seg('view',vs.map(vItem),cur)):'',wide=vs.map(function(v){return v.key}).join('').length>34;
   if(viewSeg&&!wide) ctrls+='<div class="ctrl">'+viewSeg+'</div>';
   if(c.id==='single'&&shown.some(function(s){return s.type==='table'&&/일반/.test(s.title||'')})) ctrls+='<div class="ctrl"><span class="ctrl-label">난시</span>'+seg('astig',[{id:'0',label:'일반'},{id:'1',label:'고난시'}],ui.astig==='2'?'0':(ui.astig||'0'))+'</div>';
   if(cardTabs.length&&!cardTabs.every(riAll)){
