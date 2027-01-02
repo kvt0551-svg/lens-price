@@ -2395,6 +2395,9 @@ main:has(.gl) .foot{margin-top:14px}
 .gl-many{width:min(100%,max(930px,calc(382px + var(--k)*346px)))}.gl-many .gl-rgs{flex:1 1 0;max-width:calc(var(--k)*460px)}.gl-many .gl-its{min-height:440px}
 .gl-box:not(.gl-many){width:min(100%,calc(382px + var(--k)*346px))}
 @media (max-height:800px){.gl-head{margin:-20px 0 -18px}}
+/* x186: 1.56 양면비구면(시맥스 INF) 줄이 늘어 9줄 → 한 화면에 들어가게 */
+@media (min-height:801px) and (max-height:960px){.gl-head{margin:-14px 0 -10px}.gl-t tbody td{height:46px}.gl-sale{height:40px}.gl-t td .gl-n{line-height:1.15}}
+@media (max-height:800px){.gl-t tbody td{height:36px;padding:0 3px}.gl-sale{height:31px}.gl-sale .hint{line-height:1.1}.gl-n{line-height:1.1}.gl{gap:4px}.gl-tip{font-size:12px}}
 /*<GL*/
 </style>
 <div id="app"></div>
@@ -3543,9 +3546,9 @@ main:has(.gl) .foot{margin-top:14px}
        "Nikon SeeMax INF",
        "400,000→240,000",
        "SEE+ UV / SEE BLUV 선택",
-       "8축 개인 맞춤 프리폼",
+       "8축 다중 비구면 (개인맞춤)",
        "35%",
-       "사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
+       "가로·세로는 물론 비스듬한 방향까지 8개 축을 따로 맞춘 설계라 어느 쪽을 봐도 고르게 선명해요\n사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
        "RX S -7.00~+6.00 C -6.00",
        "초발수 코팅",
        "블루라이트 스마트 가드"
@@ -3735,9 +3738,9 @@ main:has(.gl) .foot{margin-top:14px}
        "Nikon SeeMax INF",
        "500,000→300,000",
        "SEE+ UV / SEE BLUV 선택",
-       "8축 개인 맞춤 프리폼",
+       "8축 다중 비구면 (개인맞춤)",
        "35%",
-       "사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
+       "가로·세로는 물론 비스듬한 방향까지 8개 축을 따로 맞춘 설계라 어느 쪽을 봐도 고르게 선명해요\n사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
        "RX S -10.00~+8.00 C -6.00",
        "초발수 코팅",
        "블루라이트 스마트 가드"
@@ -3915,9 +3918,9 @@ main:has(.gl) .foot{margin-top:14px}
        "Nikon SeeMax INF",
        "600,000→360,000",
        "SEE+ UV / SEE BLUV 선택",
-       "8축 개인 맞춤 프리폼",
+       "8축 다중 비구면 (개인맞춤)",
        "35%",
-       "사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
+       "가로·세로는 물론 비스듬한 방향까지 8개 축을 따로 맞춘 설계라 어느 쪽을 봐도 고르게 선명해요\n사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
        "RX S -12.00~+9.00 C -6.00",
        "초발수 코팅",
        "블루라이트 스마트 가드"
@@ -4071,9 +4074,9 @@ main:has(.gl) .foot{margin-top:14px}
        "Nikon SeeMax INF",
        "850,000→510,000",
        "SEE+ UV / SEE BLUV 선택",
-       "8축 개인 맞춤 프리폼",
+       "8축 다중 비구면 (개인맞춤)",
        "35%",
-       "사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
+       "가로·세로는 물론 비스듬한 방향까지 8개 축을 따로 맞춘 설계라 어느 쪽을 봐도 고르게 선명해요\n사난시·고도수 교정이 필요한 분, 시각 민감도 개인 맞춤",
        "RX S -16.00~+10.00 C -6.00",
        "초발수 코팅",
        "블루라이트 스마트 가드"
@@ -4197,8 +4200,8 @@ main:has(.gl) .foot{margin-top:14px}
       ],
       [
        "Nikon SeeMax INF",
-       "니콘 최고급 개인 맞춤 프리폼",
-       "8가지 기준으로 한 사람에게 맞춘 설계\n비스듬한 난시(사난시)·고도수도 선명하게\n코팅을 SEE+ UV / SEE BLUV 중에서 골라요",
+       "니콘 최고급 개인맞춤 (8축 다중 비구면)",
+       "8개 축을 따로 맞춘 다중 비구면 설계\n비스듬한 난시(사난시)·고도수도 선명하게\n코팅을 SEE+ UV / SEE BLUV 중에서 골라요",
        "",
        "비스듬한 난시나 높은 도수라 선명함이 가장 중요할 때"
       ],
@@ -7848,9 +7851,9 @@ var GL=(function(){
   var G=['기본 · 표준 렌즈','프리미엄 렌즈','','개인맞춤 렌즈'];
   /* 일반 렌즈를 묶는 열. 여기 없는 새 제품은 제 이름으로 프리미엄 쪽에 열이 생김 */
   var COLS=[['실속 렌즈',/MK 블루라이트|스마트 블루|옵톡스|^K 양면비구면/],['수입 블루라이트',/K BLUE|펜탁스/]];
-  var SUB={'수입 블루라이트':'호야 · 펜탁스','자이스 클리어뷰':'젠틀몬스터 전용','MYOPSEE NL':'고도근시용'};
+  var SUB={'수입 블루라이트':'호야 · 펜탁스','자이스 클리어뷰':'젠틀몬스터 전용','MYOPSEE NL':'고도근시용','Nikon SeeMax INF':'8축 다중 비구면'};
   var DZ=['구면','비구면','양면비구면'];
-  function dz(d){return /양면|bi-?aspheric/i.test(d)?2:/aspheric|비구면/i.test(d)?1:/sphere|구면/i.test(d)?0:1}
+  function dz(d){return /양면|다중 비구면|bi-?aspheric/i.test(d)?2:/aspheric|비구면/i.test(d)?1:/sphere|구면/i.test(d)?0:1}
   function dzName(d){return /양면|bi-?aspheric/i.test(d)?'양면비구면 설계':/clearform/i.test(d)?'프리폼 설계 (ClearForm)':/aspheric/i.test(d)?'비구면 설계 (Aspheric)':/sphere/i.test(d)?'구면 설계 (Sphere)':d}
   function price(v){var l=String(v||'').split('\n')[0].trim(),m=l.match(PRICE_RE);if(m)return {was:num(m[2]),now:num(m[3])};var n=num(l);return n?{now:n}:null}
   function collect(c){
@@ -7863,7 +7866,7 @@ var GL=(function(){
       t.rows.forEach(function(r){
         function v(n){var i=cs.indexOf(n);return i<0||r[i]==null?'':String(r[i]).trim()}
         var name=v('상품명'),p=price(v('가격'));if(!name||!p)return;
-        var it={idx:m[1],dz:dz(v('설계')),name:name,p:p,rg:v('도수 범위'),in:{ct:v('코팅 종류'),bt:v('블루라이트 종류'),dz:custom?'개인맞춤 설계 (Freeform)':dzName(v('설계')),b:v('블루라이트 차단'),c:v('코팅'),f:v('특징')}};
+        var it={idx:m[1],dz:dz(v('설계')),name:name,p:p,rg:v('도수 범위'),in:{ct:v('코팅 종류'),bt:v('블루라이트 종류'),dz:/다중 비구면/.test(v('설계'))?v('설계'):custom?'개인맞춤 설계 (Freeform)':dzName(v('설계')),b:v('블루라이트 차단'),c:v('코팅'),f:v('특징')}};
         if(custom)return add(name,3,it);
         var h=COLS.filter(function(x){return x[1].test(name)})[0];
         add(h?h[0]:name,h?0:1,it);
@@ -7885,7 +7888,7 @@ var GL=(function(){
     var fd=out.filter(function(F){return F.name==='다비젠'})[0];
     if(fd)out.forEach(function(F){if(F.name==='Davi Zen')F.items.forEach(function(a){fd.items.forEach(function(b){if(b.idx===a.idx)b.in=a.in})})});
     if(fd)out=[fd].concat(out.filter(function(F){return F!==fd&&!(F.name==='Davi Zen'&&F.items.every(function(a){return fd.items.some(function(b){return b.idx===a.idx&&b.p.now===a.p.now})}))}));
-    return out.sort(function(a,b){return a.grp-b.grp});
+    return out.sort(function(a,b){return a.grp-b.grp||(a.name==='Nikon SeeMax INF')-(b.name==='Nikon SeeMax INF')});
   }
   function cell(p){if(!p.was)return '<b>'+won(p.now)+'원</b>';var pct=Math.round((1-p.now/p.was)*100);
     return '<button type="button" class="gl-sale" aria-pressed="false"><span class="was">'+won(p.was)+'<u>원</u></span><i class="off">↓'+pct+'%</i><b class="now">'+won(p.now)+'원</b><i class="hint">눌러서 할인가 보기</i></button>'}
